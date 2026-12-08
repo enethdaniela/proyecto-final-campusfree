@@ -141,3 +141,35 @@ confirma desde el segundo alias. `flutter test --no-pub --coverage` pasó con
 entre grupos y la separación de capas. Además, se verificó manualmente el
 flujo contra Supabase real en Chrome y en el *Table Editor* con dos membresías.
 Quedan pendientes los checks de CI del PR.
+
+## Paso 4.2 · Persona B
+
+El 8 de diciembre de 2026 se eligieron hooks de calidad para el bloque
+avanzado y pruebas generativas para la investigación. Codex implementó la
+verificación del índice en una copia temporal y cuatro propiedades del motor.
+Se verificaron 100 semillas por propiedad y se registró un experimento que
+introduce un defecto deliberado en el cruce semanal y comprueba su detección.
+El código del motor se restauró después del ensayo.
+
+Las fuentes, límites y resultados se documentan en `docs/investigacion.md`.
+La ejecución y activación del hook se documentan en `docs/hooks.md`.
+La evidencia versionada registra su ejecución correcta y el rechazo de
+un intento de commit con una prueba fallida.
+
+El hook pasó sobre el índice válido. En una copia temporal, una prueba
+fallida deliberada detuvo el intento de commit y se verificó que HEAD seguía
+sin crearse. Se guardaron las dos salidas en `evidencias/hooks_verificacion.txt`.
+
+## Ajustes de revisión del paso 4.2
+
+El 8 de diciembre de 2026 se incorporó `main` con el paso 3.2 y se
+consolidó la bitácora con los registros del PR #8 en `d16cf87`, conservando
+los pasos 3.2, 4.1 y 4.2. La integración del servidor MCP sigue pendiente de
+la evidencia de ejecución solicitada en su revisión: las PNG actuales
+son resúmenes de texto. Esa observación no queda cerrada por consolidar
+la bitácora.
+
+A petición de Persona A se añadió selección de `python3` o `python` con
+comprobación de Python 3. Se verifican la selección de intérprete, el error
+cuando falta uno válido y la propagación de fallos, además de repetir el
+hook sobre el índice consolidado.

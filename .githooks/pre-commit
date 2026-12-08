@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+for interpreter in python3 python; do
+  if command -v "$interpreter" >/dev/null 2>&1 &&
+      "$interpreter" -c 'import sys; sys.exit(sys.version_info.major != 3)' >/dev/null 2>&1; then
+    exec "$interpreter" tools/check_staged_quality.py
+  fi
+done
+
+echo 'El hook requiere Python 3 en PATH como python3 o python.' >&2
+exit 1

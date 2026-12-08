@@ -221,3 +221,15 @@ Try `flutter pub outdated` for more information.
 Failing tests:
   C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/hook_probe_test.dart: fallo deliberado del hook
 Commit detenido por el hook de calidad.
+
+## Revisión Python 3 y consolidación con main
+Selección de intérprete mediante PATH controlado, usando ejecutables de prueba.
+solo python3: PASS, salida 0, intérprete python3
+solo python: PASS, salida 0, intérprete python
+ambos, preferir python3: PASS, salida 0, intérprete python3
+python3 no es Python 3: PASS, salida 0, intérprete python
+sin Python 3: PASS, salida 1, intérprete None
+propagar fallo de verificación: PASS, salida 7, intérprete python
+
+Ejecución real del índice consolidado con main:
+Resultado real: flutter pub get --enforce-lockfile correcto; 37 archivos con formato sin cambios; flutter analyze sin incidencias; flutter test con 66 pruebas aprobadas; hook con salida 0.

@@ -38,7 +38,8 @@ flutter test test/domain/huecos_properties_test.dart
 ```
 
 Las cuatro pruebas pasaron en las 100 semillas, para un total de 400
-comprobaciones generadas. La suite completa de esta rama suma 61 pruebas.
+comprobaciones generadas. La suite inicial de investigación sumó 61 pruebas. Después de incorporar el
+paso 3.2 de `main`, la suite consolidada suma 66 pruebas.
 
 Se hizo un experimento de mutación deliberada. El sucesor del día de la semana
 se calculó temporalmente con módulo 6 en lugar de módulo 7. Las propiedades

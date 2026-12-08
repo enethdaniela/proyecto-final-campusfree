@@ -16,6 +16,8 @@ siguiendo las políticas académicas aplicables.
 | 2026-12-07 | Agente de IA (Copilot) | Cerrar la observación de seguridad del PR #2 sobre autorizaciones remotas | Se eligió explícitamente un UUID de token de sesión local asociado al alias y se documentó que Supabase debe reforzar la titularidad mediante RLS/políticas o RPC en Postgres. | Revisión humana aplicada: se confirmó que el mecanismo y los controles remotos quedaron definidos sin datos personales reales ni secretos versionados. |
 | 2026-12-07 | Agente de IA (Copilot) | Cerrar la decisión de protección remota del PR #2 | Se concretó el uso de funciones RPC en PostgreSQL/Supabase y se especificó el almacenamiento local del UUID, su envío limitado a ediciones propias y la comparación contra el registro/hash sin exponerlo. | Revisión humana aplicada: se verificó que no quedan alternativas remotas ambiguas ni exposición del token en documentación o persistencia. |
 | 2026-12-07 | Agente de IA (Copilot) | Cerrar completamente el control de acceso remoto del PR #2 | Se eliminaron referencias abiertas a acuerdos futuros y se confirmó RLS sin políticas de escritura directa en `time_blocks` y `participants`, con acceso exclusivo mediante RPC validada por el hash del token. | Revisión humana aplicada: se verificó que las tablas y funciones de escritura quedaron explícitamente definidas. |
+| 2026-12-08 | Agente de IA (Codex) y Gemini | Completar y validar el flujo de huecos compartidos y propuestas (Paso 3.2) | Se implementaron `HuecosViewModel` y la pantalla de huecos compartidos, conectada desde Detalle de grupo mediante `HuecosUseCases`, con pruebas de ViewModel y un recorrido de widget. También se probó en Chrome contra Supabase real con dos membresías: carga de horarios, cálculo de huecos comunes de al menos 30 minutos, creación de propuesta y confirmación por alguien distinto del creador. | Revisión humana aplicada: se verificaron el aislamiento de estado entre grupos y la separación de capas. `flutter test --no-pub --coverage` pasó con 59 pruebas (70,27 % de cobertura); `dart format --output=none --set-exit-if-changed .` y `flutter analyze --no-pub` pasaron. El flujo y la persistencia se comprobaron en Chrome y en el *Table Editor* de Supabase. |
+| 2026-12-08 | Agentes de IA (Codex, Gemini y Copilot) | Configurar y documentar el MCP local de solo lectura y consolidar hallazgos técnicos (Paso 4.1) | Se configuró un servidor MCP local `stdio` sin credenciales, limitado a listar entradas y leer fragmentos dentro del workspace. La revisión técnica consolidó y corrigió hallazgos de pasos anteriores: `pgcrypto` sin `extensions` en `search_path`, firmas RPC desincronizadas con el *schema cache*, pantallas acopladas a casos de uso o construcción de ViewModels, pérdida de estado al fallar una recarga y validaciones inconsistentes de rangos, duración y `lugar`. | Verificación humana aplicada: se sincronizaron las funciones RPC con la migración, se corrigieron los límites entre capas y la preservación de estado, y se alinearon las validaciones con RF-03/RF-04. El MCP respondió a `tools/list` con `list_project_entries` y `read_project_file`, y leyó el fragmento inicial de la migración SQL. Se comprobaron las capturas `evidencias/mcp_config.png` y `evidencias/mcp_uso.png`; no se incluyeron rutas locales sensibles ni secretos. |
 
 No incluir en esta bitácora credenciales, datos personales ni información
 confidencial.
@@ -120,6 +122,26 @@ Se explicitó en la especificación y en el contrato que la disponibilidad se
 valida al crear una propuesta. La confirmación registra la aceptación del
 rango propuesto, incluso cuando un horario cambió después de crearla.
 
+## Paso 3.2 · Pantalla y pruebas de encuentros
+
+El 8 de diciembre de 2026 se inspeccionaron `CalculadoraHuecosCompartidos`,
+`HuecosUseCases`, `PropuestaEncuentro`, `RepositorioCampus` y sus conexiones
+con los ViewModels de grupo y horario. Copilot reutilizó esos contratos para
+añadir `HuecosViewModel` y la pantalla de huecos compartidos y encuentros,
+conectada desde Detalle de grupo. La UI presenta huecos de al menos 30
+minutos, permite seleccionar un tramo y un lugar/tema, lista propuestas y
+ofrece confirmar a un integrante distinto del creador.
+
+Se añadieron una prueba de ViewModel y un recorrido de widget que crea un
+grupo, confirma los horarios de dos integrantes, propone un encuentro y lo
+confirma desde el segundo alias. `flutter test --no-pub --coverage` pasó con
+59 pruebas y 70,27 % de cobertura de líneas (813/1157);
+`dart format --output=none --set-exit-if-changed .` y `flutter analyze
+--no-pub` también pasaron. La revisión humana auditó el aislamiento de estado
+entre grupos y la separación de capas. Además, se verificó manualmente el
+flujo contra Supabase real en Chrome y en el *Table Editor* con dos membresías.
+Quedan pendientes los checks de CI del PR.
+
 ## Paso 4.2 · Persona B
 
 El 8 de diciembre de 2026 se eligieron hooks de calidad para el bloque
@@ -137,3 +159,17 @@ un intento de commit con una prueba fallida.
 El hook pasó sobre el índice válido. En una copia temporal, una prueba
 fallida deliberada detuvo el intento de commit y se verificó que HEAD seguía
 sin crearse. Se guardaron las dos salidas en `evidencias/hooks_verificacion.txt`.
+
+## Ajustes de revisión del paso 4.2
+
+El 8 de diciembre de 2026 se incorporó `main` con el paso 3.2 y se
+consolidó la bitácora con los registros del PR #8 en `d16cf87`, conservando
+los pasos 3.2, 4.1 y 4.2. La integración del servidor MCP sigue pendiente de
+la evidencia de ejecución solicitada en su revisión: las PNG actuales
+son resúmenes de texto. Esa observación no queda cerrada por consolidar
+la bitácora.
+
+A petición de Persona A se añadió selección de `python3` o `python` con
+comprobación de Python 3. Se verifican la selección de intérprete, el error
+cuando falta uno válido y la propagación de fallos, además de repetir el
+hook sobre el índice consolidado.

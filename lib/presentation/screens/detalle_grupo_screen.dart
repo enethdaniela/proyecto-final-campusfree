@@ -5,7 +5,9 @@ import 'package:flutter/services.dart';
 
 import '../../domain/models/grupo_guardado.dart';
 import '../viewmodels/grupo_view_model.dart';
+import '../viewmodels/huecos_view_model.dart';
 import '../viewmodels/horario_view_model.dart';
+import 'huecos_compartidos_screen.dart';
 import 'mi_horario_screen.dart';
 
 class DetalleGrupoScreen extends StatefulWidget {
@@ -14,11 +16,13 @@ class DetalleGrupoScreen extends StatefulWidget {
     required this.viewModel,
     required this.grupoGuardado,
     required this.horarioViewModel,
+    required this.huecosViewModel,
   });
 
   final GrupoViewModel viewModel;
   final GrupoGuardado grupoGuardado;
   final HorarioViewModel horarioViewModel;
+  final HuecosViewModel huecosViewModel;
 
   @override
   State<DetalleGrupoScreen> createState() => _DetalleGrupoScreenState();
@@ -118,9 +122,9 @@ class _DetalleGrupoScreenState extends State<DetalleGrupoScreen> {
               ),
               const SizedBox(height: 8),
               OutlinedButton.icon(
-                onPressed: null,
+                onPressed: _abrirHuecos,
                 icon: const Icon(Icons.event_available),
-                label: const Text('Huecos libres y propuestas (Paso 2.3)'),
+                label: const Text('Huecos libres y propuestas'),
               ),
             ],
           );
@@ -138,5 +142,14 @@ class _DetalleGrupoScreenState extends State<DetalleGrupoScreen> {
     if (mounted) {
       await widget.viewModel.cargarDetalle(widget.grupoGuardado.sesion);
     }
+  }
+
+  Future<void> _abrirHuecos() async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            HuecosCompartidosScreen(viewModel: widget.huecosViewModel),
+      ),
+    );
   }
 }

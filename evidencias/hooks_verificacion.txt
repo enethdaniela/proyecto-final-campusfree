@@ -1,0 +1,223 @@
+Verificación del hook · 2026-12-08
+SDK Flutter 3.47.7 / Dart 3.13.5
+Salida con espacios finales normalizados.
+
+Hook sobre el índice válido
+Código de salida: 0
+Hook · flutter pub get --enforce-lockfile
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  test_api 0.7.12 (0.7.16 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+5 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Hook · dart format --output=none --set-exit-if-changed lib test
+Formatted 34 files (0 changed) in 0.16 seconds.
+Hook · flutter analyze --fatal-infos --fatal-warnings
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  test_api 0.7.12 (0.7.16 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+5 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing campusfree-staged-9swnxbjd...
+No issues found! (ran in 4.8s)
+Hook · flutter test
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  test_api 0.7.12 (0.7.16 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+5 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/data/repositorio_grupos_locales_test.dart
+00:00 +0: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/data/repositorio_grupos_locales_test.dart: almacena miembros distintos del mismo grupo sin mezclar sesiones
+00:00 +1: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/data/repositorio_grupos_locales_test.dart: rechaza sustituir el UUID de una membresía guardada
+00:00 +2: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/data/repositorio_grupos_locales_test.dart: conserva credenciales de registros locales del formato anterior
+00:01 +3: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/data/supabase_repositorio_campus_test.dart: reporta configuración ausente antes de requerir un cliente Supabase
+00:01 +4: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/calculadora_huecos_compartidos_test.dart: horarios vacíos confirmados dejan siete días completos
+00:01 +5: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/calculadora_huecos_compartidos_test.dart: ocupación completa de un integrante deja la semana sin huecos
+00:01 +6: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/calculadora_huecos_compartidos_test.dart: interseca la disponibilidad de distintos integrantes
+00:01 +7: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/calculadora_huecos_compartidos_test.dart: fusiona solapados, contenidos y adyacentes sin alterar los originales
+00:02 +8: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/calculadora_huecos_compartidos_test.dart: filtra huecos de cinco y 29 minutos e incluye exactamente 30
+00:02 +9: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/calculadora_huecos_compartidos_test.dart: incluye 30 minutos al inicio y al final del día
+00:02 +10: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/calculadora_huecos_compartidos_test.dart: divide el cruce del martes al miércoles
+00:02 +11: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/calculadora_huecos_compartidos_test.dart: envuelve domingo a lunes y fusiona la ocupación del lunes
+00:02 +12: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/calculadora_huecos_compartidos_test.dart: terminar a las 00:00 deja el siguiente día completamente libre
+00:02 +13: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/calculadora_huecos_compartidos_test.dart: los bloques contiguos de miembros distintos cubren el día
+00:02 +14: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/calculadora_huecos_compartidos_test.dart: informa el alias cuyo horario falta o está sin confirmar
+00:02 +15: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/calculadora_huecos_compartidos_test.dart: rechaza grupo vacío, integrantes duplicados y datos ajenos
+00:02 +16: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/calculadora_huecos_compartidos_test.dart: coincide con una referencia minuto a minuto en horarios variados
+00:02 +17: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/huecos_properties_test.dart: permutar integrantes y bloques conserva la disponibilidad
+00:02 +18: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/huecos_properties_test.dart: repetir una ocupación con otro id conserva los huecos
+00:02 +19: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/huecos_properties_test.dart: partir una ocupación en dos bloques contiguos conserva los huecos
+00:02 +20: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/huecos_properties_test.dart: agregar ocupaciones reduce o conserva los minutos libres ofrecidos
+00:02 +21: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/huecos_use_cases_test.dart: crea una propuesta pendiente dentro de los huecos y normaliza lugar
+00:02 +22: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/huecos_use_cases_test.dart: admite lugar omitido y exactamente 30 minutos al final del día
+00:02 +23: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/huecos_use_cases_test.dart: rechaza rangos inválidos y lugar largo antes de persistir
+00:02 +24: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/huecos_use_cases_test.dart: admite los extremos semiabiertos y rechaza un minuto ocupado
+00:02 +25: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/huecos_use_cases_test.dart: recalcula después de editar horarios y rechaza una selección antigua
+00:02 +26: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/huecos_use_cases_test.dart: un horario sin confirmar bloquea la creación
+00:02 +27: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/huecos_use_cases_test.dart: una semana ocupada no ofrece ni guarda propuestas
+00:02 +28: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/huecos_use_cases_test.dart: rechaza un solicitante ajeno al grupo
+00:02 +29: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/huecos_use_cases_test.dart: rechaza datos de integrantes que pertenecen a otro grupo
+00:02 +30: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/huecos_use_cases_test.dart: propaga el rechazo remoto si cambia la disponibilidad al guardar
+00:02 +31: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/huecos_use_cases_test.dart: confirma otro integrante y conserva al primer confirmador en reintentos
+00:02 +32: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/huecos_use_cases_test.dart: rechaza confirmar la propia y un id inexistente o vacío
+00:02 +33: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/huecos_use_cases_test.dart: un fallo de confirmación conserva la propuesta pendiente
+00:02 +34: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/models_test.dart: RF-02 · Bloques ocupados permite cruce de domingo a lunes y fin a las 24:00
+00:02 +35: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/models_test.dart: RF-02 · Bloques ocupados rechaza duración cero y valores fuera de un día
+00:02 +36: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/models_test.dart: RF-02 · Bloques ocupados distingue horario vacío confirmado e incompleto
+00:02 +37: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/models_test.dart: RF-02 · Bloques ocupados evita mezclar bloques de otro integrante y duplicados
+00:02 +38: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/models_test.dart: RF-02 · Bloques ocupados conserva la lista al modificarse el argumento original
+00:02 +39: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/models_test.dart: RF-04 · Propuestas acepta exactamente 30 minutos y fin de día
+00:02 +40: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/models_test.dart: RF-04 · Propuestas rechaza menos de 30 minutos y encuentros que cruzan medianoche
+00:02 +41: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/models_test.dart: RF-04 · Propuestas normaliza lugar y respeta el límite de 60 caracteres
+00:02 +42: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/models_test.dart: RF-04 · Propuestas confirma con otro integrante
+00:02 +43: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/models_test.dart: RF-04 · Propuestas rechaza confirmación propia, incompleta y datos de estado incompatibles
+00:02 +44: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/models_test.dart: el UUID se valida y queda fuera de la representación de depuración
+00:02 +45: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/use_cases_test.dart: Casos de uso de grupos crea y persiste la membresía local tras confirmar el repositorio
+00:02 +46: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/use_cases_test.dart: Casos de uso de grupos rechaza alias vacío antes de llamar al repositorio
+00:02 +47: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/use_cases_test.dart: Casos de uso de grupos se une por código y guarda la sesión recibida
+00:02 +48: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/use_cases_test.dart: Casos de uso de grupos reingresar con el alias local reutiliza la sesión sin otra unión
+00:02 +49: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/use_cases_test.dart: Casos de uso de grupos otro alias del mismo grupo conserva ambas membresías locales
+00:02 +50: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/domain/use_cases_test.dart: Casos de uso de horarios acepta cruce de medianoche y rechaza duración cero
+00:03 +51: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/presentation/presentation_layers_test.dart: las pantallas no construyen ViewModels ni importan casos de uso
+00:03 +52: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/presentation/viewmodels_test.dart: el ViewModel conserva membresías del mismo grupo con alias distintos
+00:03 +53: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/presentation/viewmodels_test.dart: el ViewModel de horario selecciona datos por grupo y participante
+00:03 +54: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/presentation/viewmodels_test.dart: aisla detalles por grupo y conserva los datos previos al fallar la recarga
+00:03 +55: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/presentation/viewmodels_test.dart: el ViewModel de grupos conserva los datos y comunica el error
+00:03 +56: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/presentation/viewmodels_test.dart: confirma horario vacío y mantiene confirmación al editar
+00:03 +57: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/presentation/viewmodels_test.dart: un fallo remoto no reemplaza el horario confirmado
+00:03 +58: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/widget_test.dart: abrir grupos distintos muestra integrantes de su propio grupo
+00:05 +59: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/widget_test.dart: muestra la pantalla de grupos
+00:05 +60: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-9swnxbjd/test/widget_test.dart: conserva los formularios cuando falla crear un grupo
+00:05 +61: All tests passed!
+Hook · índice de Git verificado.
+
+Intento de commit con una prueba fallida deliberada
+Código de salida: 1
+Hook · flutter pub get --enforce-lockfile
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  test_api 0.7.12 (0.7.16 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+5 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Hook · dart format --output=none --set-exit-if-changed lib test
+Formatted 35 files (0 changed) in 0.13 seconds.
+Hook · flutter analyze --fatal-infos --fatal-warnings
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  test_api 0.7.12 (0.7.16 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+5 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing campusfree-staged-8ubw7xxu...
+No issues found! (ran in 5.2s)
+Hook · flutter test
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  test_api 0.7.12 (0.7.16 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+5 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/data/repositorio_grupos_locales_test.dart
+00:00 +0: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/data/repositorio_grupos_locales_test.dart: almacena miembros distintos del mismo grupo sin mezclar sesiones
+00:00 +1: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/data/repositorio_grupos_locales_test.dart: rechaza sustituir el UUID de una membresía guardada
+00:00 +2: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/data/repositorio_grupos_locales_test.dart: conserva credenciales de registros locales del formato anterior
+00:01 +3: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/data/supabase_repositorio_campus_test.dart: reporta configuración ausente antes de requerir un cliente Supabase
+00:01 +4: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/calculadora_huecos_compartidos_test.dart: horarios vacíos confirmados dejan siete días completos
+00:01 +5: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/calculadora_huecos_compartidos_test.dart: ocupación completa de un integrante deja la semana sin huecos
+00:01 +6: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/calculadora_huecos_compartidos_test.dart: interseca la disponibilidad de distintos integrantes
+00:01 +7: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/calculadora_huecos_compartidos_test.dart: fusiona solapados, contenidos y adyacentes sin alterar los originales
+00:01 +8: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/calculadora_huecos_compartidos_test.dart: filtra huecos de cinco y 29 minutos e incluye exactamente 30
+00:01 +9: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/calculadora_huecos_compartidos_test.dart: incluye 30 minutos al inicio y al final del día
+00:01 +10: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/calculadora_huecos_compartidos_test.dart: divide el cruce del martes al miércoles
+00:01 +11: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/calculadora_huecos_compartidos_test.dart: envuelve domingo a lunes y fusiona la ocupación del lunes
+00:01 +12: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/calculadora_huecos_compartidos_test.dart: terminar a las 00:00 deja el siguiente día completamente libre
+00:01 +13: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/calculadora_huecos_compartidos_test.dart: los bloques contiguos de miembros distintos cubren el día
+00:01 +14: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/calculadora_huecos_compartidos_test.dart: informa el alias cuyo horario falta o está sin confirmar
+00:01 +15: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/calculadora_huecos_compartidos_test.dart: rechaza grupo vacío, integrantes duplicados y datos ajenos
+00:01 +16: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/calculadora_huecos_compartidos_test.dart: coincide con una referencia minuto a minuto en horarios variados
+00:01 +17: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/huecos_properties_test.dart: permutar integrantes y bloques conserva la disponibilidad
+00:01 +18: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/huecos_properties_test.dart: repetir una ocupación con otro id conserva los huecos
+00:01 +19: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/huecos_properties_test.dart: partir una ocupación en dos bloques contiguos conserva los huecos
+00:01 +20: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/huecos_properties_test.dart: agregar ocupaciones reduce o conserva los minutos libres ofrecidos
+00:02 +21: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/huecos_use_cases_test.dart: crea una propuesta pendiente dentro de los huecos y normaliza lugar
+00:02 +22: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/huecos_use_cases_test.dart: admite lugar omitido y exactamente 30 minutos al final del día
+00:02 +23: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/huecos_use_cases_test.dart: rechaza rangos inválidos y lugar largo antes de persistir
+00:02 +24: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/huecos_use_cases_test.dart: admite los extremos semiabiertos y rechaza un minuto ocupado
+00:02 +25: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/huecos_use_cases_test.dart: recalcula después de editar horarios y rechaza una selección antigua
+00:02 +26: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/huecos_use_cases_test.dart: un horario sin confirmar bloquea la creación
+00:02 +27: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/huecos_use_cases_test.dart: una semana ocupada no ofrece ni guarda propuestas
+00:02 +28: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/huecos_use_cases_test.dart: rechaza un solicitante ajeno al grupo
+00:02 +29: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/huecos_use_cases_test.dart: rechaza datos de integrantes que pertenecen a otro grupo
+00:02 +30: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/huecos_use_cases_test.dart: propaga el rechazo remoto si cambia la disponibilidad al guardar
+00:02 +31: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/huecos_use_cases_test.dart: confirma otro integrante y conserva al primer confirmador en reintentos
+00:02 +32: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/huecos_use_cases_test.dart: rechaza confirmar la propia y un id inexistente o vacío
+00:02 +33: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/huecos_use_cases_test.dart: un fallo de confirmación conserva la propuesta pendiente
+00:02 +34: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/models_test.dart: RF-02 · Bloques ocupados permite cruce de domingo a lunes y fin a las 24:00
+00:02 +35: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/models_test.dart: RF-02 · Bloques ocupados rechaza duración cero y valores fuera de un día
+00:02 +36: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/models_test.dart: RF-02 · Bloques ocupados distingue horario vacío confirmado e incompleto
+00:02 +37: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/models_test.dart: RF-02 · Bloques ocupados evita mezclar bloques de otro integrante y duplicados
+00:02 +38: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/models_test.dart: RF-02 · Bloques ocupados conserva la lista al modificarse el argumento original
+00:02 +39: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/models_test.dart: RF-04 · Propuestas acepta exactamente 30 minutos y fin de día
+00:02 +40: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/models_test.dart: RF-04 · Propuestas rechaza menos de 30 minutos y encuentros que cruzan medianoche
+00:02 +41: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/models_test.dart: RF-04 · Propuestas normaliza lugar y respeta el límite de 60 caracteres
+00:02 +42: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/models_test.dart: RF-04 · Propuestas confirma con otro integrante
+00:02 +43: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/models_test.dart: RF-04 · Propuestas rechaza confirmación propia, incompleta y datos de estado incompatibles
+00:02 +44: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/models_test.dart: el UUID se valida y queda fuera de la representación de depuración
+00:02 +45: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/use_cases_test.dart: Casos de uso de grupos crea y persiste la membresía local tras confirmar el repositorio
+00:02 +46: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/use_cases_test.dart: Casos de uso de grupos rechaza alias vacío antes de llamar al repositorio
+00:03 +47: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/use_cases_test.dart: Casos de uso de grupos se une por código y guarda la sesión recibida
+00:03 +48: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/use_cases_test.dart: Casos de uso de grupos reingresar con el alias local reutiliza la sesión sin otra unión
+00:03 +49: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/use_cases_test.dart: Casos de uso de grupos otro alias del mismo grupo conserva ambas membresías locales
+00:03 +50: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/domain/use_cases_test.dart: Casos de uso de horarios acepta cruce de medianoche y rechaza duración cero
+00:03 +51: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/hook_probe_test.dart: fallo deliberado del hook
+00:03 +51 -1: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/hook_probe_test.dart: fallo deliberado del hook [E]
+  Expected: <2>
+    Actual: <1>
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test\hook_probe_test.dart 5:5                       main.<fn>
+
+00:03 +51 -1: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/presentation/presentation_layers_test.dart: las pantallas no construyen ViewModels ni importan casos de uso
+00:03 +52 -1: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/presentation/viewmodels_test.dart: el ViewModel conserva membresías del mismo grupo con alias distintos
+00:03 +53 -1: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/presentation/viewmodels_test.dart: el ViewModel de horario selecciona datos por grupo y participante
+00:03 +54 -1: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/presentation/viewmodels_test.dart: aisla detalles por grupo y conserva los datos previos al fallar la recarga
+00:03 +55 -1: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/presentation/viewmodels_test.dart: el ViewModel de grupos conserva los datos y comunica el error
+00:03 +56 -1: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/presentation/viewmodels_test.dart: confirma horario vacío y mantiene confirmación al editar
+00:03 +57 -1: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/presentation/viewmodels_test.dart: un fallo remoto no reemplaza el horario confirmado
+00:03 +58 -1: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/widget_test.dart: abrir grupos distintos muestra integrantes de su propio grupo
+00:05 +59 -1: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/widget_test.dart: muestra la pantalla de grupos
+00:05 +60 -1: C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/widget_test.dart: conserva los formularios cuando falla crear un grupo
+00:05 +61 -1: Some tests failed.
+
+Failing tests:
+  C:/Users/Leandro/AppData/Local/Temp/campusfree-staged-8ubw7xxu/test/hook_probe_test.dart: fallo deliberado del hook
+Commit detenido por el hook de calidad.

@@ -1,0 +1,87 @@
+Ensayo de investigación · 2026-12-08
+Mutación deliberada en copia de trabajo: sucesor semanal con módulo 6.
+Se restauró el archivo original al terminar.
+Comando: flutter test test/domain/huecos_properties_test.dart
+Resultado esperado y observado: fallo, código 1
+
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  test_api 0.7.12 (0.7.16 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+5 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading C:/Users/Leandro/.codex/worktrees/campusfree-investigacion/proyecto-final-campusfree/test/domain/huecos_properties_test.dart
+00:00 +0: permutar integrantes y bloques conserva la disponibilidad
+00:00 +1: repetir una ocupación con otro id conserva los huecos
+00:00 +2: partir una ocupación en dos bloques contiguos conserva los huecos
+00:00 +2 -1: partir una ocupación en dos bloques contiguos conserva los huecos [E]
+  Expected: [
+              (int, int, int):(0, 94, 477),
+              (int, int, int):(0, 542, 816),
+              (int, int, int):(0, 958, 1150),
+              (int, int, int):(0, 1193, 1440),
+              (int, int, int):(1, 0, 343),
+              (int, int, int):(1, 496, 647),
+              (int, int, int):(1, 739, 860),
+              (int, int, int):(1, 979, 1205),
+              (int, int, int):(2, 16, 684),
+              (int, int, int):(2, 845, 1440),
+              (int, int, int):(3, 0, 41),
+              (int, int, int):(3, 260, 610),
+              (int, int, int):(3, 626, 707),
+              (int, int, int):(3, 757, 911),
+              (int, int, int):(3, 997, 1169),
+              (int, int, int):(3, 1191, 1292),
+              (int, int, int):(3, 1361, 1440),
+              (int, int, int):(4, 0, 964),
+              (int, int, int):(4, 1082, 1192),
+              (int, int, int):(4, 1365, 1406),
+              (int, int, int):(5, 0, 222),
+              (int, int, int):(5, 252, 349),
+              (int, int, int):(5, 553, 592),
+              (int, int, int):(5, 747, 1217),
+              ...
+            ]
+    Actual: [
+              (int, int, int):(0, 34, 477),
+              (int, int, int):(0, 542, 816),
+              (int, int, int):(0, 958, 1150),
+              (int, int, int):(0, 1193, 1440),
+              (int, int, int):(1, 0, 343),
+              (int, int, int):(1, 496, 647),
+              (int, int, int):(1, 739, 860),
+              (int, int, int):(1, 979, 1205),
+              (int, int, int):(2, 16, 684),
+              (int, int, int):(2, 845, 1440),
+              (int, int, int):(3, 0, 41),
+              (int, int, int):(3, 260, 610),
+              (int, int, int):(3, 626, 707),
+              (int, int, int):(3, 757, 911),
+              (int, int, int):(3, 997, 1169),
+              (int, int, int):(3, 1191, 1292),
+              (int, int, int):(3, 1361, 1440),
+              (int, int, int):(4, 0, 964),
+              (int, int, int):(4, 1082, 1192),
+              (int, int, int):(4, 1365, 1406),
+              (int, int, int):(5, 0, 222),
+              (int, int, int):(5, 252, 349),
+              (int, int, int):(5, 553, 592),
+              (int, int, int):(5, 747, 1217),
+              ...
+            ]
+     Which: at location [0] is (int, int, int):<(0, 34, 477)> instead of (int, int, int):<(0, 94, 477)>
+  Semilla 6
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test\domain\huecos_properties_test.dart 127:7       main.<fn>
+
+00:00 +2 -1: agregar ocupaciones reduce o conserva los minutos libres ofrecidos
+00:00 +3 -1: Some tests failed.
+
+Failing tests:
+  C:/Users/Leandro/.codex/worktrees/campusfree-investigacion/proyecto-final-campusfree/test/domain/huecos_properties_test.dart: partir una ocupación en dos bloques contiguos conserva los huecos

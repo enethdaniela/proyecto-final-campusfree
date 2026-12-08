@@ -119,3 +119,21 @@ administrativo a la base de datos del proyecto.
 Se explicitó en la especificación y en el contrato que la disponibilidad se
 valida al crear una propuesta. La confirmación registra la aceptación del
 rango propuesto, incluso cuando un horario cambió después de crearla.
+
+## Paso 4.2 · Persona B
+
+El 8 de diciembre de 2026 se eligieron hooks de calidad para el bloque
+avanzado y pruebas generativas para la investigación. Codex implementó la
+verificación del índice en una copia temporal y cuatro propiedades del motor.
+Se verificaron 100 semillas por propiedad y se registró un experimento que
+introduce un defecto deliberado en el cruce semanal y comprueba su detección.
+El código del motor se restauró después del ensayo.
+
+Las fuentes, límites y resultados se documentan en `docs/investigacion.md`.
+La ejecución y activación del hook se documentan en `docs/hooks.md`.
+La evidencia versionada registra su ejecución correcta y el rechazo de
+un intento de commit con una prueba fallida.
+
+El hook pasó sobre el índice válido. En una copia temporal, una prueba
+fallida deliberada detuvo el intento de commit y se verificó que HEAD seguía
+sin crearse. Se guardaron las dos salidas en `evidencias/hooks_verificacion.txt`.

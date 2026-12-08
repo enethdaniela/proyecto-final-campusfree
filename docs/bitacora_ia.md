@@ -16,6 +16,8 @@ siguiendo las políticas académicas aplicables.
 | 2026-12-07 | Agente de IA (Copilot) | Cerrar la observación de seguridad del PR #2 sobre autorizaciones remotas | Se eligió explícitamente un UUID de token de sesión local asociado al alias y se documentó que Supabase debe reforzar la titularidad mediante RLS/políticas o RPC en Postgres. | Revisión humana aplicada: se confirmó que el mecanismo y los controles remotos quedaron definidos sin datos personales reales ni secretos versionados. |
 | 2026-12-07 | Agente de IA (Copilot) | Cerrar la decisión de protección remota del PR #2 | Se concretó el uso de funciones RPC en PostgreSQL/Supabase y se especificó el almacenamiento local del UUID, su envío limitado a ediciones propias y la comparación contra el registro/hash sin exponerlo. | Revisión humana aplicada: se verificó que no quedan alternativas remotas ambiguas ni exposición del token en documentación o persistencia. |
 | 2026-12-07 | Agente de IA (Copilot) | Cerrar completamente el control de acceso remoto del PR #2 | Se eliminaron referencias abiertas a acuerdos futuros y se confirmó RLS sin políticas de escritura directa en `time_blocks` y `participants`, con acceso exclusivo mediante RPC validada por el hash del token. | Revisión humana aplicada: se verificó que las tablas y funciones de escritura quedaron explícitamente definidas. |
+| 2026-12-08 | Agente de IA (Codex) | Implementar pantalla de huecos compartidos, `HuecosViewModel` y pruebas de widget/flujo completo (Paso 3.2) | Generó `huecos_compartidos_screen.dart`, `huecos_view_model.dart` y las pruebas de flujo completo (`huecos_view_model_test.dart` y recorrido de grupo, horarios, huecos y propuestas), conectando la vista con `HuecosUseCases` sin acceso directo a Supabase y restringiendo la confirmación a integrantes distintos del creador. | Revisión humana aplicada: se auditó el aislamiento de estado entre grupos, la separación estricta de capas (`UI -> ViewModel -> Caso de uso -> Repositorio -> Supabase`), el formateo con `dart format` y el análisis estático con `flutter analyze`. |
+| 2026-12-08 | Agente de IA (Codex) y Gemini | Validar extremo a extremo el flujo de huecos compartidos y propuestas contra Supabase real con dos membresías | Se ejecutó la aplicación configurada localmente (`--dart-define-from-file=.env`) simulando dos membresías distintas en el mismo grupo: registro de horarios ocupados, cálculo de huecos libres comunes (≥ 30 min), creación de propuesta desde una sesión y confirmación desde la otra. | Revisión humana aplicada: se verificó manualmente en Chrome y en el *Table Editor* de Supabase que los participantes, bloques horarios y estados de propuesta persistieran correctamente sin permitir auto-confirmación. |
 
 No incluir en esta bitácora credenciales, datos personales ni información
 confidencial.
@@ -119,3 +121,23 @@ administrativo a la base de datos del proyecto.
 Se explicitó en la especificación y en el contrato que la disponibilidad se
 valida al crear una propuesta. La confirmación registra la aceptación del
 rango propuesto, incluso cuando un horario cambió después de crearla.
+
+## Paso 3.2 · Pantalla y pruebas de encuentros
+
+El 8 de diciembre de 2026 se inspeccionaron `CalculadoraHuecosCompartidos`,
+`HuecosUseCases`, `PropuestaEncuentro`, `RepositorioCampus` y sus conexiones
+con los ViewModels de grupo y horario. Copilot reutilizó esos contratos para
+añadir `HuecosViewModel` y la pantalla de huecos compartidos y encuentros,
+conectada desde Detalle de grupo. La UI presenta huecos de al menos 30
+minutos, permite seleccionar un tramo y un lugar/tema, lista propuestas y
+ofrece confirmar a un integrante distinto del creador.
+
+Se añadieron una prueba de ViewModel y un recorrido de widget que crea un
+grupo, confirma los horarios de dos integrantes, propone un encuentro y lo
+confirma desde el segundo alias. `flutter test --no-pub --coverage` pasó con
+59 pruebas y 70,27 % de cobertura de líneas (813/1157);
+`dart format --output=none --set-exit-if-changed .` y `flutter analyze
+--no-pub` también pasaron. La revisión humana auditó el aislamiento de estado
+entre grupos y la separación de capas. Además, se verificó manualmente el
+flujo contra Supabase real en Chrome y en el *Table Editor* con dos membresías.
+Quedan pendientes los checks de CI del PR.

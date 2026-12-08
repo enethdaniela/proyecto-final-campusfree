@@ -128,3 +128,42 @@ flutter build web --dart-define-from-file=.env
 está excluido de Git. Sin configuración, las pantallas siguen mostrando los
 grupos guardados localmente y las operaciones remotas explican que falta
 configurar Supabase.
+
+## Motor de huecos y encuentros del paso 3.1
+
+`CalculadoraHuecosCompartidos.calcular` recibe el grupo, sus integrantes y
+los horarios. Verifica que haya un horario confirmado por integrante. Si
+falta alguno, informa su alias. Rechaza grupos ajenos, horarios duplicados
+y registros de integrantes desconocidos para evitar calcular con una carga
+parcial o inconsistente.
+
+El algoritmo divide cada cruce de medianoche en dos segmentos y envuelve el
+domingo hacia el lunes. Por día ordena las ocupaciones y avanza un cursor
+hasta el extremo ocupado más lejano. Los intervalos que quedan antes o
+después de las ocupaciones son los huecos comunes. Esto equivale al
+complemento de la unión de los bloques de todos los integrantes. Se filtran
+los intervalos menores de 30 minutos. El resultado es una lista inmutable de
+`HuecoCompartido`, ordenada de lunes a domingo y por hora. Los horarios
+originales conservan sus bloques. El costo es O(B log B), con B bloques.
+
+`HuecosUseCases` es el punto de entrada para la pantalla del paso 3.2.
+
+- `calcularHuecos(sesion)` consulta integrantes y horarios actuales y devuelve
+  los huecos compartidos o un error de horario incompleto.
+- `crearPropuesta` recibe sesión, día, inicio, fin y lugar opcional. Reutiliza
+  las validaciones de `PropuestaEncuentro`, normaliza el lugar y recalcula
+  antes de enviar la escritura al repositorio.
+- `confirmarPropuesta` recibe sesión e identificador, comprueba que la
+  propuesta pertenezca al grupo y que el solicitante difiera del creador.
+  Delega a la RPC la validación de sesión y la confirmación atómica.
+
+La comprobación local de disponibilidad es previa al guardado. Si los
+horarios cambian mientras se procesa la solicitud, la RPC vuelve a validar
+la disponibilidad bajo el bloqueo del grupo y puede rechazarla. Los fallos
+del repositorio se propagan al ViewModel. Reintentar una confirmación devuelve
+el resultado conservado por la RPC con el primer confirmador.
+
+Las pruebas comparan también el algoritmo con una referencia independiente
+minuto a minuto en 30 semanas generadas con semilla fija. Las pruebas de
+casos de uso emplean repositorios de memoria. La comprobación contra Supabase
+real y el código `BA09C7B9` queda pendiente por indicación del usuario.

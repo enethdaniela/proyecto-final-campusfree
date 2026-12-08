@@ -93,3 +93,18 @@ integrante, y la carga del horario valida conjuntamente `grupoId` y
 `usuarioId`. Se añadieron pruebas de almacenamiento local, reingreso,
 membresías distintas en el mismo grupo, aislamiento entre grupos y navegación
 entre pantallas.
+
+## Paso 3.1 · Persona B
+
+El 8 de diciembre de 2026 se integró el PR #5 tras comprobar la corrección
+de sesiones y navegación. El usuario indicó continuar dejando pendiente
+la prueba real del grupo `BA09C7B9`.
+
+Codex implementó el motor de huecos semanales y los casos de uso de crear y
+confirmar encuentros a partir de RF-03 y RF-04. Se reutilizaron las reglas
+de rango y lugar de `PropuestaEncuentro` y el contrato remoto existente.
+La verificación cubre semanas libres y ocupadas, solapamientos, contigüidad,
+medianoche, domingo a lunes, horarios incompletos y el límite de 30 minutos.
+Una referencia minuto a minuto contrasta el cálculo en horarios variados.
+El repositorio de memoria se alineó con el contrato remoto que conserva al
+primer confirmador en reintentos. La revisión cruzada corresponde a Persona A.

@@ -47,3 +47,10 @@ persistencia se usarán `SUPABASE_URL` y `SUPABASE_ANON_KEY` de la plantilla.
 
 Consulta `AGENTS.md` antes de contribuir. Los documentos iniciales están en
 `docs/`.
+
+## Hook de calidad
+
+Con Python 3 y Flutter en PATH, activa el hook en el clon con
+`git config --local core.hooksPath .githooks`. El hook valida el índice antes
+de cada commit. Consulta [la configuración y evidencia](docs/hooks.md) y
+[la investigación del algoritmo](docs/investigacion.md).

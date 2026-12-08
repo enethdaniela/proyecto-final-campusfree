@@ -11,6 +11,16 @@ class HuecosUseCases {
   final RepositorioCampus _repositorio;
   final _calculadora = const CalculadoraHuecosCompartidos();
 
+  Future<List<PropuestaEncuentro>> listarPropuestas(
+    SesionParticipante sesion,
+  ) async {
+    final propuestas = await _repositorio.listarPropuestas(sesion);
+    if (propuestas.any((propuesta) => propuesta.grupoId != sesion.grupoId)) {
+      throw StateError('Las propuestas no corresponden al grupo solicitado.');
+    }
+    return List.unmodifiable(propuestas);
+  }
+
   Future<List<HuecoCompartido>> calcularHuecos(
     SesionParticipante sesion,
   ) async {
@@ -19,7 +29,9 @@ class HuecosUseCases {
       (usuario) =>
           usuario.id == sesion.usuarioId && usuario.grupoId == sesion.grupoId,
     )) {
-      throw StateError('La sesión no pertenece a un integrante del grupo.');
+      throw DisponibilidadNoCalculableException(
+        'La sesión no pertenece a un integrante del grupo.',
+      );
     }
     final horarios = await _repositorio.obtenerHorarios(sesion);
     return _calculadora.calcular(
@@ -61,7 +73,7 @@ class HuecosUseCases {
     if (propuestaId.trim().isEmpty) {
       throw ArgumentError('Selecciona una propuesta para confirmar.');
     }
-    final propuestas = await _repositorio.listarPropuestas(sesion);
+    final propuestas = await listarPropuestas(sesion);
     final encontradas = propuestas.where(
       (propuesta) =>
           propuesta.id == propuestaId && propuesta.grupoId == sesion.grupoId,

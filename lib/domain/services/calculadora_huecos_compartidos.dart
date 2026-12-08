@@ -4,6 +4,10 @@ import '../models/hueco_compartido.dart';
 import '../models/propuesta_encuentro.dart';
 import '../models/usuario.dart';
 
+class DisponibilidadNoCalculableException extends StateError {
+  DisponibilidadNoCalculableException(super.message);
+}
+
 /// Complemento de la unión de ocupaciones de todos los integrantes.
 /// Trabaja con minutos semanales de la zona horaria común del grupo.
 class CalculadoraHuecosCompartidos {
@@ -15,19 +19,25 @@ class CalculadoraHuecosCompartidos {
     required List<Horario> horarios,
   }) {
     if (grupoId.trim().isEmpty || integrantes.isEmpty) {
-      throw StateError('El cálculo requiere un grupo con integrantes.');
+      throw DisponibilidadNoCalculableException(
+        'El cálculo requiere un grupo con integrantes.',
+      );
     }
     final ids = integrantes.map((usuario) => usuario.id).toSet();
     if (ids.length != integrantes.length ||
         integrantes.any((usuario) => usuario.grupoId != grupoId)) {
-      throw StateError('Los integrantes no corresponden al grupo solicitado.');
+      throw DisponibilidadNoCalculableException(
+        'Los integrantes no corresponden al grupo solicitado.',
+      );
     }
     final porUsuario = <String, Horario>{};
     for (final horario in horarios) {
       if (horario.grupoId != grupoId ||
           !ids.contains(horario.usuarioId) ||
           porUsuario.containsKey(horario.usuarioId)) {
-        throw StateError('Los horarios no corresponden a los integrantes.');
+        throw DisponibilidadNoCalculableException(
+          'Los horarios no corresponden a los integrantes.',
+        );
       }
       porUsuario[horario.usuarioId] = horario;
     }
@@ -36,7 +46,7 @@ class CalculadoraHuecosCompartidos {
         .map((usuario) => usuario.alias)
         .toList();
     if (pendientes.isNotEmpty) {
-      throw StateError(
+      throw DisponibilidadNoCalculableException(
         'Falta confirmar el horario de ${pendientes.join(', ')}.',
       );
     }

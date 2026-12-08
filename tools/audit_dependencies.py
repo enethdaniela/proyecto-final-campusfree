@@ -1,10 +1,12 @@
 """Consulta pub.dev y OSV para las versiones resueltas por Dart."""
 
+import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hashlib
 import io
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -71,13 +73,66 @@ def read_package(package):
     return record
 
 
+
+def read_manifest():
+    """Registra declaraciones del manifiesto simple actual sin interpretar YAML general."""
+    path = Path("pubspec.yaml")
+    content = path.read_text(encoding="utf-8")
+    sections = {"environment": [], "dependencies": [], "dev_dependencies": []}
+    section = None
+    for line in content.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if not line.startswith(" "):
+            match = re.fullmatch(r"([a-z_]+):\s*", line)
+            section = match[1] if match and match[1] in sections else None
+        elif section:
+            sections[section].append(line)
+    declarations = {}
+    for section, lines in sections.items():
+        entries = {}
+        name = None
+        for line in lines:
+            match = re.fullmatch(r"  ([a-zA-Z_][a-zA-Z_0-9]*):(?:\s+(.+))?", line)
+            if match:
+                name, scalar = match.groups()
+                entries[name] = {"constraint": scalar} if scalar else {}
+                continue
+            match = re.fullmatch(r"    (sdk|version):\s+(.+)", line)
+            if not match or name is None:
+                raise ValueError("Formato de pubspec.yaml no soportado por el auditor: " + line)
+            entries[name][match[1]] = match[2]
+        declarations[section] = entries
+    if not declarations["environment"] or not declarations["dependencies"]:
+        raise ValueError("Faltan restricciones de SDK o dependencias en pubspec.yaml.")
+    return {
+        "path": str(path),
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "content": content,
+        "declared_sections": declarations,
+        "parser_scope": "Declaraciones escalares o SDK del manifiesto actual; otros formatos se rechazan.",
+        "resolution_check": "flutter pub get --enforce-lockfile y dart pub deps --json",
+    }
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base-ref", default="HEAD", help="Referencia base que cubre el informe.")
+    args = parser.parse_args()
+    manifest = read_manifest()
     dart = shutil.which("dart")
     if dart is None:
         raise SystemExit("Se requiere Dart en PATH.")
     dependencies = json.loads(
         subprocess.check_output([dart, "pub", "deps", "--json"], text=True)
     )["packages"]
+    resolved = {package["name"]: package for package in dependencies}
+    for section in ("dependencies", "dev_dependencies"):
+        for name, declaration in manifest["declared_sections"][section].items():
+            if name not in resolved:
+                raise ValueError("Dependencia declarada ausente en la resolución: " + name)
+            declaration["resolved_version"] = resolved[name]["version"]
+            declaration["resolved_source"] = resolved[name]["source"]
     hosted = [package for package in dependencies if package["source"] == "hosted"]
     queries = [
         {"package": {"ecosystem": "Pub", "name": item["name"]},
@@ -104,8 +159,12 @@ def main():
     report = {
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),
         "base_commit": subprocess.check_output(
+            ["git", "rev-parse", args.base_ref], text=True
+        ).strip(),
+        "checkout_commit": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True
         ).strip(),
+        "manifest": manifest,
         "lockfile_sha256": hashlib.sha256(Path("pubspec.lock").read_bytes()).hexdigest(),
         "osv_endpoint": "https://api.osv.dev/v1/querybatch",
         "hosted_count": len(packages),

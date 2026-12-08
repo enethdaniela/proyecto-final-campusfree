@@ -103,6 +103,76 @@ void main() {
       'Luna',
     );
   });
+
+  testWidgets(
+    'crea grupo, confirma horarios, propone y confirma un encuentro',
+    (tester) async {
+      tester.view.physicalSize = const Size(800, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final repositorio = MemoryCampusRepository();
+      await tester.pumpWidget(
+        CampusFreeApp(
+          repositorio: repositorio,
+          repositorioLocal: MemoryGroupRepository(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField).at(0), 'Grupo de estudio');
+      await tester.enterText(find.byType(TextField).at(1), 'Luna');
+      final crear = find.widgetWithText(FilledButton, 'Crear grupo');
+      await tester.ensureVisible(crear);
+      await tester.tap(crear);
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Mi horario'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Confirmar horario'));
+      await tester.pumpAndSettle();
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Huecos libres y propuestas'));
+      await tester.pumpAndSettle();
+      expect(find.text('Lunes 00:00 - 24:00'), findsOneWidget);
+      await tester.enterText(find.byType(TextField).at(0), '10:00');
+      await tester.enterText(find.byType(TextField).at(1), '10:30');
+      await tester.enterText(find.byType(TextField).at(2), 'Biblioteca');
+      await tester.tap(find.text('Proponer encuentro'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('propuesta por Luna'), findsOneWidget);
+      expect(find.text('Pendiente de confirmación'), findsOneWidget);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).at(2), 'CODE0001');
+      await tester.enterText(find.byType(TextField).at(3), 'Sol');
+      final unirse = find.widgetWithText(FilledButton, 'Unirme');
+      await tester.ensureVisible(unirse);
+      await tester.tap(unirse);
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Mi horario'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Confirmar horario'));
+      await tester.pumpAndSettle();
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Huecos libres y propuestas'));
+      await tester.pumpAndSettle();
+
+      final confirmar = find.widgetWithText(TextButton, 'Confirmar');
+      await tester.ensureVisible(confirmar);
+      await tester.tap(confirmar);
+      await tester.pumpAndSettle();
+      expect(find.text('Confirmada por Sol'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
 
 GrupoGuardado _membresia({

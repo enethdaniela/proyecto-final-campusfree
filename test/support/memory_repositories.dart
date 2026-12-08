@@ -286,6 +286,12 @@ class MemoryCampusRepository implements RepositorioCampus {
       (propuesta) => propuesta.id == propuestaId,
     );
     final propuesta = _propuestas[index];
+    if (propuesta.creadorId == sesion.usuarioId) {
+      throw StateError('Quien creó la propuesta no puede confirmarla.');
+    }
+    if (propuesta.estado == EstadoPropuesta.confirmada) {
+      return propuesta;
+    }
     final confirmador = _participantes.firstWhere(
       (usuario) => usuario.id == sesion.usuarioId,
     );

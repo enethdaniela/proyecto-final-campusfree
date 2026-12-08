@@ -15,7 +15,7 @@ class PropuestaEncuentro {
     this.estado = EstadoPropuesta.pendiente,
     this.confirmadoPorId,
     this.confirmadoPorAlias,
-  }) : lugar = _normalizarLugar(lugar) {
+  }) : lugar = normalizarLugar(lugar) {
     if ([
       id,
       grupoId,
@@ -24,13 +24,7 @@ class PropuestaEncuentro {
     ].any((valor) => valor.trim().isEmpty)) {
       throw ArgumentError('La propuesta requiere grupo y autor identificados.');
     }
-    RangeError.checkValueInInterval(inicio, 0, 1439, 'inicio');
-    RangeError.checkValueInInterval(fin, 0, 1440, 'fin');
-    if (fin - inicio < duracionMinima) {
-      throw ArgumentError(
-        'El encuentro debe durar al menos 30 minutos del día.',
-      );
-    }
+    validarRango(inicio, fin);
     if (estado == EstadoPropuesta.pendiente) {
       if (confirmadoPorId != null || confirmadoPorAlias != null) {
         throw ArgumentError('Una propuesta pendiente carece de confirmador.');
@@ -59,7 +53,17 @@ class PropuestaEncuentro {
   final String? confirmadoPorId;
   final String? confirmadoPorAlias;
 
-  static String _normalizarLugar(String? valor) {
+  static void validarRango(int inicio, int fin) {
+    RangeError.checkValueInInterval(inicio, 0, 1439, 'inicio');
+    RangeError.checkValueInInterval(fin, 0, 1440, 'fin');
+    if (fin - inicio < duracionMinima) {
+      throw ArgumentError(
+        'El encuentro debe durar al menos 30 minutos del día.',
+      );
+    }
+  }
+
+  static String normalizarLugar(String? valor) {
     final lugar = valor?.trim() ?? '';
     if (lugar.runes.length > 60) {
       throw ArgumentError('El lugar admite hasta 60 caracteres.');

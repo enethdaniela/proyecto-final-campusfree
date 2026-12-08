@@ -94,6 +94,9 @@ la arquitectura ni el mecanismo técnico de autenticación.
 - Cualquier integrante del grupo distinto al autor puede confirmar una
   propuesta `pendiente`. Al hacerlo, su estado cambia a `confirmada` y se
   registra el alias de quien confirmó.
+- La disponibilidad se valida al crear la propuesta. Confirmar registra la
+  aceptación de su rango original. Si un horario cambia después de crearla,
+  la propuesta sigue siendo confirmable por otro integrante del grupo.
 - La propuesta muestra el alias de quien la creó y se sincroniza con el
   grupo. Tras la confirmación y al sincronizar con la nube, el dispositivo
   del creador y los de los demás integrantes muestran el estado

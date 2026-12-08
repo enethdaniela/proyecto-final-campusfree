@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "campusfree-readonly": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "${workspaceFolder}\\tools\\campusfree_readonly_mcp.py",
+        "${workspaceFolder}"
+      ]
+    }
+  }
+}

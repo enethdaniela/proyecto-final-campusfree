@@ -1,13 +1,13 @@
 {
   "audit_date": "2026-12-08",
-  "checked_at_utc": "2026-12-08T17:13:37.054941+00:00",
+  "checked_at_utc": "2026-12-08T17:18:48.082154+00:00",
   "base_commit": "528d05f9fa41fb99412e07c767111de0dd57700c",
-  "checkout_commit": "bf09c9fd17644d33003fb7681eb21aa07c97e60f",
+  "checkout_commit": "bdb5a471950782823d7a2ec9acf65a5a1a8ceac0",
   "scope": "Todos los commits alcanzables desde las referencias locales y remotas disponibles tras git fetch origin; corte anterior al commit que publica este informe.",
-  "commit_count": 41,
+  "commit_count": 43,
   "references": [
     "refs/heads/codex/chore/agents-y-seguridad-base f10c778233f0a98c32b7e7c393028ec1064566dd",
-    "refs/heads/codex/docs/seguridad-y-auditoria bf09c9fd17644d33003fb7681eb21aa07c97e60f",
+    "refs/heads/codex/docs/seguridad-y-auditoria bdb5a471950782823d7a2ec9acf65a5a1a8ceac0",
     "refs/heads/codex/feat/algoritmo-huecos-y-tests 7daf916ab765d4fb123dbb1fe11d058a8da8a942",
     "refs/heads/codex/feat/bloque-avanzado-e-investigacion cedfc250e72ac009736d64de39cf751435eedd96",
     "refs/heads/codex/feat/esqueleto-y-ci 6553c49a832cac11985c43922c8c8393b7d8df39",

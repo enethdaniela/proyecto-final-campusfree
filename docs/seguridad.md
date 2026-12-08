@@ -6,13 +6,14 @@ Auditoría realizada el 8 de diciembre de 2026 sobre `main` en
 `528d05f9fa41fb99412e07c767111de0dd57700c`, que incorpora el PR #7,
 y el historial alcanzable de las referencias disponibles tras actualizar
 GitHub. El checkout de auditoría es
-`bf09c9fd17644d33003fb7681eb21aa07c97e60f`. Los controles del PR #8
+`bdb5a471950782823d7a2ec9acf65a5a1a8ceac0`. Los controles del PR #8
 (`d16cf87`) y del PR #9 (`cedfc25`) siguen identificados como candidatos
-pendientes de integración. El corte precede al commit que publica los
+pendientes de integración en `main`. La rama de seguridad incorpora el
+PR #9 para resolver su dependencia de bitácora. El corte precede al commit que publica los
 informes regenerados y queda registrado con sus referencias exactas.
 
 Se consultaron las 79 dependencias alojadas resueltas por `pubspec.lock`.
-OSV devolvió cero paquetes con avisos aplicables. Se examinaron 41 commits con
+OSV devolvió cero paquetes con avisos aplicables. Se examinaron 43 commits con
 Gitleaks 8.30.1 y una revisión de rutas sensibles. Sus ocho coincidencias
 corresponden a UUID ficticios de pruebas. La revisión manual conserva una
 incidencia de invitación expuesta previamente, cuya invalidación sigue sin
@@ -187,9 +188,9 @@ git fetch origin
 gitleaks git --log-opts="--all" --redact=100 --no-banner --no-color .
 ```
 
-El análisis estricto y las 62 pruebas del checkout actualizado pasaron
-localmente. Las cuatro propiedades del PR #9 se validaron por separado en
-su rama consolidada, cuya suite completa suma 66 pruebas.
+El hook del checkout consolidado comprobó el formato, el análisis estricto
+y las 66 pruebas, incluidas las cuatro propiedades incorporadas del PR #9.
+Todas las comprobaciones pasaron localmente.
 
 El código de salida 1 indica coincidencias que requieren clasificación.
 La evidencia pública de esta auditoría excluye valores y fragmentos detectados.

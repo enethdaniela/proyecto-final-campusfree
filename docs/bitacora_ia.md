@@ -200,10 +200,13 @@ la distinción entre referencia base y checkout auditado.
 
 Se repitieron las consultas de las 79 versiones alojadas a pub.dev y OSV,
 con cero paquetes con avisos aplicables. Gitleaks 8.30.1, verificado contra
-su checksum oficial, recorrió 41 commits alcanzables. Conserva ocho
+su checksum oficial, recorrió 43 commits alcanzables. Conserva ocho
 coincidencias de UUID ficticios de pruebas y cero rutas sensibles entre las
 examinadas. Se actualizaron los candidatos del PR #8 a `d16cf87` y del PR #9
 a `cedfc25`. SEC-01 conserva su invalidación pendiente de confirmación.
 
-El análisis estricto y las 62 pruebas de la base actualizada pasaron. La
-prueba contra Supabase real se conserva pendiente en esta revisión.
+Tras detectar un conflicto entre las bitácoras de los PR #9 y #10 en una
+simulación de integración, se incorporó el PR #9 en la rama de seguridad
+conservando todos los registros. El hook verificó formato, análisis estricto
+y 66 pruebas del checkout consolidado. Se regeneraron ambos informes sobre
+ese checkout. La prueba contra Supabase real sigue pendiente en esta revisión.

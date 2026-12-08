@@ -30,3 +30,20 @@ Daniela detectó que el check admitía variables adicionales y que faltaba
 documentar cómo se autorizan las escrituras. A petición suya, Codex ajustó
 la guía, la plantilla y el check, e incluyó `android/local.properties`
 entre los archivos locales que Git debe ignorar.
+
+## Paso 2.1 · Persona B
+
+Codex generó el esqueleto Flutter web y los modelos a partir de RF-01 a RF-04.
+Se eligió web como artefacto y se fijó Flutter 3.47.7 para reproducir el SDK local
+en CI. El contrato usa UUID v4 para la sesión local y minutos de reloj para
+horarios semanales. Se concretó la confirmación atómica de propuestas en
+`docs/api.md`, preservando al primer confirmador.
+
+La verificación incluye los límites de 30 minutos, los bloques que cruzan
+medianoche, la titularidad de los horarios, la normalización del lugar y
+la prueba de arranque. La revisión cruzada corresponde a Persona A en el PR.
+
+Durante la verificación, el analizador detectó que la pantalla inicial usaba
+un constructor sin soporte de `const` dentro de un árbol constante. Se
+corrigió con un widget de tamaño fijo compatible. El análisis estricto y
+las 12 pruebas pasaron después del ajuste.

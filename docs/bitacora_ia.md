@@ -119,3 +119,19 @@ administrativo a la base de datos del proyecto.
 Se explicitó en la especificación y en el contrato que la disponibilidad se
 valida al crear una propuesta. La confirmación registra la aceptación del
 rango propuesto, incluso cuando un horario cambió después de crearla.
+
+## Paso 5.1 · Persona B
+
+El 8 de diciembre de 2026, Codex auditó las dependencias resueltas, las
+referencias de Git disponibles y los controles de la migración, repositorios
+y dominio. Se contrastaron 79 versiones alojadas con pub.dev y OSV y se
+verificaron las licencias y el mantenimiento de las dependencias directas.
+Gitleaks 8.30.1 examinó 33 commits con redacción de valores; sus ocho
+coincidencias se comprobaron como UUID ficticios de pruebas.
+
+La revisión manual conservó SEC-01 por la publicación anterior de una
+invitación real, con invalidación pendiente de confirmar en Supabase.
+El modelo de amenazas, las comprobaciones y los límites de la revisión
+se documentan en `docs/seguridad.md` y en los dos informes de `evidencias/`.
+La base auditada es main en `990c3ff` y los PR #7, #8 y #9 se registran
+como candidatos pendientes de integración.

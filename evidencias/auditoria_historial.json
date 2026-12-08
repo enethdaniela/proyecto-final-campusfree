@@ -1,0 +1,146 @@
+{
+  "audit_date": "2026-12-08",
+  "base_commit": "990c3ffd956f6918202a0c0280dd158c9ae86ed1",
+  "scope": "Todos los commits alcanzables desde las referencias locales obtenidas de GitHub.",
+  "commit_count": 33,
+  "references": [
+    "refs/remotes/origin/HEAD 990c3ffd956f6918202a0c0280dd158c9ae86ed1",
+    "refs/remotes/origin/codex/chore/agents-y-seguridad-base f10c778233f0a98c32b7e7c393028ec1064566dd",
+    "refs/remotes/origin/codex/feat/algoritmo-huecos-y-tests 7daf916ab765d4fb123dbb1fe11d058a8da8a942",
+    "refs/remotes/origin/codex/feat/bloque-avanzado-e-investigacion 2e1410c9e01d103a60a0644e8444c3fece71b509",
+    "refs/remotes/origin/codex/feat/esqueleto-y-ci 6553c49a832cac11985c43922c8c8393b7d8df39",
+    "refs/remotes/origin/docs/arquitectura-inicial 8a36d1afc2dfa98e2533fde1c4ba6b9b7d9062d0",
+    "refs/remotes/origin/docs/mcp-y-bitacora-ia eca678023d586fad041e006008b51b8203711c2d",
+    "refs/remotes/origin/docs/propuesta-y-spec 00e29564e7357f6d202d63b98769d6c0ca2d6cce",
+    "refs/remotes/origin/feat/flujo-completo-y-widget-tests 32604d08a49e06b21a482cad6ed78d0f1f928d75",
+    "refs/remotes/origin/feat/supabase-y-horarios f2bfd68fe02a0ec26d0d1bf6be11dacab2409abb",
+    "refs/remotes/origin/main 990c3ffd956f6918202a0c0280dd158c9ae86ed1"
+  ],
+  "scanner": {
+    "name": "gitleaks",
+    "version": "8.30.1",
+    "release_url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/",
+    "archive_sha256": "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e",
+    "redaction_percent": 100,
+    "exit_code": 1
+  },
+  "scanner_findings": [
+    {
+      "RuleID": "generic-api-key",
+      "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "File": "test/data/repositorio_grupos_locales_test.dart",
+      "StartLine": 20,
+      "Commit": "f2bfd68fe02a0ec26d0d1bf6be11dacab2409abb",
+      "classification": "UUID ficticio constante de una prueba automatizada con repositorios de memoria."
+    },
+    {
+      "RuleID": "generic-api-key",
+      "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "File": "test/data/repositorio_grupos_locales_test.dart",
+      "StartLine": 25,
+      "Commit": "f2bfd68fe02a0ec26d0d1bf6be11dacab2409abb",
+      "classification": "UUID ficticio constante de una prueba automatizada con repositorios de memoria."
+    },
+    {
+      "RuleID": "generic-api-key",
+      "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "File": "test/data/repositorio_grupos_locales_test.dart",
+      "StartLine": 57,
+      "Commit": "f2bfd68fe02a0ec26d0d1bf6be11dacab2409abb",
+      "classification": "UUID ficticio constante de una prueba automatizada con repositorios de memoria."
+    },
+    {
+      "RuleID": "generic-api-key",
+      "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "File": "test/data/repositorio_grupos_locales_test.dart",
+      "StartLine": 66,
+      "Commit": "f2bfd68fe02a0ec26d0d1bf6be11dacab2409abb",
+      "classification": "UUID ficticio constante de una prueba automatizada con repositorios de memoria."
+    },
+    {
+      "RuleID": "generic-api-key",
+      "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "File": "test/data/repositorio_grupos_locales_test.dart",
+      "StartLine": 84,
+      "Commit": "f2bfd68fe02a0ec26d0d1bf6be11dacab2409abb",
+      "classification": "UUID ficticio constante de una prueba automatizada con repositorios de memoria."
+    },
+    {
+      "RuleID": "generic-api-key",
+      "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "File": "test/widget_test.dart",
+      "StartLine": 22,
+      "Commit": "f2bfd68fe02a0ec26d0d1bf6be11dacab2409abb",
+      "classification": "UUID ficticio constante de una prueba automatizada con repositorios de memoria."
+    },
+    {
+      "RuleID": "generic-api-key",
+      "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "File": "test/widget_test.dart",
+      "StartLine": 29,
+      "Commit": "f2bfd68fe02a0ec26d0d1bf6be11dacab2409abb",
+      "classification": "UUID ficticio constante de una prueba automatizada con repositorios de memoria."
+    },
+    {
+      "RuleID": "generic-api-key",
+      "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "File": "test/domain/models_test.dart",
+      "StartLine": 159,
+      "Commit": "6553c49a832cac11985c43922c8c8393b7d8df39",
+      "classification": "UUID ficticio constante de una prueba automatizada con repositorios de memoria."
+    }
+  ],
+  "sensitive_file_paths": [],
+  "manual_findings": [
+    {
+      "kind": "invitation_code_in_history",
+      "status": "Retirado de los archivos actuales; invalidación en Supabase sin confirmar.",
+      "introduced_commit": "15089f7711e9a52fbf291d4a8c12499eb80f739b",
+      "remediation_commit": "7daf916ab765d4fb123dbb1fe11d058a8da8a942",
+      "files": [
+        "docs/api.md",
+        "docs/bitacora_ia.md"
+      ]
+    }
+  ],
+  "limits": [
+    "Detección por patrones y revisión de rutas. Un resultado sin coincidencias no demuestra ausencia de todos los secretos posibles.",
+    "La auditoría no valida ni usa credenciales encontradas.",
+    "Las evidencias públicas omiten valores y fragmentos de credenciales."
+  ],
+  "reviewed_test_fixtures": 8,
+  "source_checks": {
+    "kind": "Comprobación estática del código y de exclusiones de Git, sin conexión a Supabase.",
+    "migration_sha256": "fd4acddfddf68a958af60aff4b2ee3f833e07bed19dc5febddf33464fd88b324",
+    "rls_tables": [
+      "groups",
+      "participants",
+      "time_blocks",
+      "proposals"
+    ],
+    "direct_table_access_revoked_for": [
+      "anon",
+      "authenticated"
+    ],
+    "rpc_functions": [
+      "crear_grupo_con_creador",
+      "unirse_grupo",
+      "agregar_bloque",
+      "editar_bloque",
+      "eliminar_bloque",
+      "confirmar_horario",
+      "crear_propuesta",
+      "confirmar_propuesta",
+      "obtener_grupo",
+      "listar_integrantes",
+      "obtener_horarios",
+      "listar_propuestas"
+    ],
+    "security_definer_count": 12,
+    "pinned_rpc_search_path_count": 12,
+    "env_template_empty": true,
+    "git_exclusions_checked": true,
+    "mcp_candidate_commit": "eca678023d586fad041e006008b51b8203711c2d",
+    "quality_hook_candidate_commit": "2e1410c9e01d103a60a0644e8444c3fece71b509"
+  }
+}

@@ -76,5 +76,6 @@ la base de datos real sigue pendiente por indicación del usuario.
 ## Implementación
 
 La implementación está en `test/domain/huecos_properties_test.dart`.
-La evidencia está en `evidencias/investigacion_mutacion.txt`. El PR del
-bloque avanzado e investigación contiene ambos archivos y su historial.
+La evidencia está en `evidencias/investigacion_mutacion.txt`. La aplicación de la investigación y sus evidencias se incorporaron en el
+[commit b601644](https://github.com/enethdaniela/proyecto-final-campusfree/commit/b60164464ea9cdba4ec0b029d12d53fc5f294c1c)
+del [PR #9](https://github.com/enethdaniela/proyecto-final-campusfree/pull/9).

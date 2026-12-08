@@ -173,3 +173,40 @@ A petición de Persona A se añadió selección de `python3` o `python` con
 comprobación de Python 3. Se verifican la selección de intérprete, el error
 cuando falta uno válido y la propagación de fallos, además de repetir el
 hook sobre el índice consolidado.
+
+## Paso 5.1 · Persona B
+
+El 8 de diciembre de 2026, Codex auditó las dependencias resueltas, las
+referencias de Git disponibles y los controles de la migración, repositorios
+y dominio. Se contrastaron 79 versiones alojadas con pub.dev y OSV y se
+verificaron las licencias y el mantenimiento de las dependencias directas.
+Gitleaks 8.30.1 examinó 33 commits con redacción de valores; sus ocho
+coincidencias se comprobaron como UUID ficticios de pruebas.
+
+La revisión manual conservó SEC-01 por la publicación anterior de una
+invitación real, con invalidación pendiente de confirmar en Supabase.
+El modelo de amenazas, las comprobaciones y los límites de la revisión
+se documentan en `docs/seguridad.md` y en los dos informes de `evidencias/`.
+La base auditada es main en `990c3ff` y los PR #7, #8 y #9 se registran
+como candidatos pendientes de integración.
+
+## Ajustes de revisión del paso 5.1
+
+El 8 de diciembre de 2026 se actualizó la base a `main` en `528d05f` y se
+reconcilió la bitácora con los registros de los pasos 3.2, 4.1 y 4.2. A petición
+de Persona A, el auditor incorpora el hash, contenido y restricciones de
+`pubspec.yaml`, además de su correspondencia con las versiones resueltas y
+la distinción entre referencia base y checkout auditado.
+
+Se repitieron las consultas de las 79 versiones alojadas a pub.dev y OSV,
+con cero paquetes con avisos aplicables. Gitleaks 8.30.1, verificado contra
+su checksum oficial, recorrió 43 commits alcanzables. Conserva ocho
+coincidencias de UUID ficticios de pruebas y cero rutas sensibles entre las
+examinadas. Se actualizaron los candidatos del PR #8 a `d16cf87` y del PR #9
+a `cedfc25`. SEC-01 conserva su invalidación pendiente de confirmación.
+
+Tras detectar un conflicto entre las bitácoras de los PR #9 y #10 en una
+simulación de integración, se incorporó el PR #9 en la rama de seguridad
+conservando todos los registros. El hook verificó formato, análisis estricto
+y 66 pruebas del checkout consolidado. Se regeneraron ambos informes sobre
+ese checkout. La prueba contra Supabase real sigue pendiente en esta revisión.

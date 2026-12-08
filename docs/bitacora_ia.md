@@ -98,7 +98,7 @@ entre pantallas.
 
 El 8 de diciembre de 2026 se integró el PR #5 tras comprobar la corrección
 de sesiones y navegación. El usuario indicó continuar dejando pendiente
-la prueba real del grupo `BA09C7B9`.
+la prueba contra la base de datos real.
 
 Codex implementó el motor de huecos semanales y los casos de uso de crear y
 confirmar encuentros a partir de RF-03 y RF-04. Se reutilizaron las reglas
@@ -108,3 +108,14 @@ medianoche, domingo a lunes, horarios incompletos y el límite de 30 minutos.
 Una referencia minuto a minuto contrasta el cálculo en horarios variados.
 El repositorio de memoria se alineó con el contrato remoto que conserva al
 primer confirmador en reintentos. La revisión cruzada corresponde a Persona A.
+
+## Ajustes de revisión del paso 3.1
+
+El 8 de diciembre de 2026, Persona A detectó que la documentación del agente
+incluía un código de invitación de un grupo real. Se retiró el valor de la
+documentación y se registró que su invalidación en Supabase requiere acceso
+administrativo a la base de datos del proyecto.
+
+Se explicitó en la especificación y en el contrato que la disponibilidad se
+valida al crear una propuesta. La confirmación registra la aceptación del
+rango propuesto, incluso cuando un horario cambió después de crearla.

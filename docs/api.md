@@ -163,7 +163,12 @@ la disponibilidad bajo el bloqueo del grupo y puede rechazarla. Los fallos
 del repositorio se propagan al ViewModel. Reintentar una confirmación devuelve
 el resultado conservado por la RPC con el primer confirmador.
 
+La disponibilidad del encuentro se comprueba al crear la propuesta.
+Confirmar registra la aceptación de otro integrante sobre el rango propuesto.
+Si un horario cambia después de crearla, la propuesta puede confirmarse con
+su rango original.
+
 Las pruebas comparan también el algoritmo con una referencia independiente
 minuto a minuto en 30 semanas generadas con semilla fija. Las pruebas de
 casos de uso emplean repositorios de memoria. La comprobación contra Supabase
-real y el código `BA09C7B9` queda pendiente por indicación del usuario.
+real queda pendiente por indicación del usuario.

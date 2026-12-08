@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../domain/models/hueco_compartido.dart';
 import '../../domain/models/propuesta_encuentro.dart';
 import '../../domain/models/sesion_participante.dart';
+import '../../domain/services/calculadora_huecos_compartidos.dart';
 import '../../domain/use_cases/huecos_use_cases.dart';
 
 class HuecosViewModel extends ChangeNotifier {
@@ -16,6 +17,13 @@ class HuecosViewModel extends ChangeNotifier {
   HuecoCompartido? huecoSeleccionado;
   bool cargando = false;
   String? error;
+  bool _disposed = false;
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
 
   bool puedeConfirmar(PropuestaEncuentro propuesta) =>
       propuesta.grupoId == _sesion.grupoId &&
@@ -23,18 +31,33 @@ class HuecosViewModel extends ChangeNotifier {
       propuesta.creadorId != _sesion.usuarioId;
 
   void seleccionarHueco(HuecoCompartido hueco) {
+    if (_disposed) {
+      return;
+    }
     huecoSeleccionado = hueco;
     notifyListeners();
   }
 
   Future<void> cargar() => _ejecutar(() async {
-    propuestas = await _casosDeUso.listarPropuestas(_sesion);
-    huecos = await _casosDeUso.calcularHuecos(_sesion);
+    final propuestasCargadas = await _casosDeUso.listarPropuestas(_sesion);
+    if (_disposed) {
+      return;
+    }
+    propuestas = propuestasCargadas;
+    final huecosCalculados = await _casosDeUso.calcularHuecos(_sesion);
+    if (_disposed) {
+      return;
+    }
+    huecos = huecosCalculados;
     _conservarSeleccion();
   });
 
   Future<void> recalcularHuecos() => _ejecutar(() async {
-    huecos = await _casosDeUso.calcularHuecos(_sesion);
+    final huecosCalculados = await _casosDeUso.calcularHuecos(_sesion);
+    if (_disposed) {
+      return;
+    }
+    huecos = huecosCalculados;
     _conservarSeleccion();
   });
 
@@ -54,6 +77,9 @@ class HuecosViewModel extends ChangeNotifier {
       fin: fin,
       lugar: lugar,
     );
+    if (_disposed) {
+      return;
+    }
     propuestas = [
       ...propuestas.where((actual) => actual.id != propuesta.id),
       propuesta,
@@ -65,6 +91,9 @@ class HuecosViewModel extends ChangeNotifier {
       sesion: _sesion,
       propuestaId: propuestaId,
     );
+    if (_disposed) {
+      return;
+    }
     propuestas = [
       for (final actual in propuestas)
         if (actual.id == propuesta.id) propuesta else actual,
@@ -89,7 +118,7 @@ class HuecosViewModel extends ChangeNotifier {
   }
 
   Future<void> _ejecutar(Future<void> Function() accion) async {
-    if (cargando) {
+    if (_disposed || cargando) {
       return;
     }
     cargando = true;
@@ -97,15 +126,30 @@ class HuecosViewModel extends ChangeNotifier {
     notifyListeners();
     try {
       await accion();
-    } on ArgumentError catch (exception) {
-      error = exception.message.toString();
-    } on StateError catch (exception) {
+    } on DisponibilidadNoCalculableException catch (exception) {
+      if (_disposed) {
+        return;
+      }
+      huecos = const [];
+      huecoSeleccionado = null;
       error = exception.message;
+    } on ArgumentError catch (exception) {
+      if (!_disposed) {
+        error = exception.message.toString();
+      }
+    } on StateError catch (exception) {
+      if (!_disposed) {
+        error = exception.message;
+      }
     } on Exception {
-      error = 'No se pudo completar la operación. Inténtalo nuevamente.';
+      if (!_disposed) {
+        error = 'No se pudo completar la operación. Inténtalo nuevamente.';
+      }
     } finally {
-      cargando = false;
-      notifyListeners();
+      if (!_disposed) {
+        cargando = false;
+        notifyListeners();
+      }
     }
   }
 }

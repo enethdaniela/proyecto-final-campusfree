@@ -29,7 +29,9 @@ class HuecosUseCases {
       (usuario) =>
           usuario.id == sesion.usuarioId && usuario.grupoId == sesion.grupoId,
     )) {
-      throw StateError('La sesión no pertenece a un integrante del grupo.');
+      throw DisponibilidadNoCalculableException(
+        'La sesión no pertenece a un integrante del grupo.',
+      );
     }
     final horarios = await _repositorio.obtenerHorarios(sesion);
     return _calculadora.calcular(

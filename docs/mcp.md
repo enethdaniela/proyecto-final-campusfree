@@ -50,8 +50,34 @@ de su contenido.
 Se comprobó el servidor por el protocolo MCP local, usando `read_project_file`
 para consultar las primeras líneas de
 `supabase/migrations/20261207220000_campusfree_schema.sql`. La salida de esa
-consulta se muestra en la conversación para permitir verificar la herramienta
-y capturar la evidencia.
+consulta se obtuvo directamente con `tools/list` y `tools/call`, sin exponer
+rutas locales ni secretos:
+
+```text
+$ tools/list
+list_project_entries
+read_project_file
+
+$ tools/call read_project_file
+1: CREATE SCHEMA IF NOT EXISTS extensions;
+2: CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA extensions;
+3: CREATE SCHEMA IF NOT EXISTS private;
+4:
+5: CREATE OR REPLACE FUNCTION private.private_hash_uuid(p_uuid text)
+6: RETURNS text
+7: LANGUAGE sql
+8: IMMUTABLE
+9: STRICT
+10: SET search_path = pg_catalog, extensions
+11: AS $$
+12:   SELECT encode(extensions.digest(p_uuid, 'sha256'), 'hex');
+13: $$;
+14:
+15: REVOKE ALL ON FUNCTION private.private_hash_uuid(text)
+16:   FROM PUBLIC, anon, authenticated;
+17:
+18: CREATE TABLE public.groups (
+```
 
 Guardar las capturas verificables en:
 
@@ -59,6 +85,3 @@ Guardar las capturas verificables en:
   servidor `campusfree-readonly` en VS Code.
 - [evidencias/mcp_uso.png](../evidencias/mcp_uso.png): consulta MCP y el
   fragmento de migración devuelto.
-
-Las capturas todavía no están incluidas; se añadirán después de tomarlas en el
-entorno local.

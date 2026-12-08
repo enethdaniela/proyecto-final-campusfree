@@ -6,9 +6,20 @@ abstract interface class RepositorioGruposLocales {
 
   Future<void> guardar(GrupoGuardado grupoGuardado);
 
-  Future<GrupoGuardado?> obtenerPorId(String grupoId);
+  Future<GrupoGuardado?> obtenerPorMembresia({
+    required String grupoId,
+    required String participanteId,
+  });
 
-  Future<SesionParticipante?> obtenerSesion(String grupoId);
+  Future<SesionParticipante?> obtenerSesion({
+    required String grupoId,
+    required String participanteId,
+  });
+
+  Future<GrupoGuardado?> obtenerPorCodigoYAlias({
+    required String codigoInvitacion,
+    required String alias,
+  });
 
   Future<List<GrupoGuardado>> listar();
 }

@@ -11,7 +11,8 @@ class HorarioUseCases {
   Future<Horario> cargarHorario(SesionParticipante sesion) async {
     final horarios = await _repositorio.obtenerHorarios(sesion);
     for (final horario in horarios) {
-      if (horario.usuarioId == sesion.usuarioId) {
+      if (horario.grupoId == sesion.grupoId &&
+          horario.usuarioId == sesion.usuarioId) {
         return horario;
       }
     }

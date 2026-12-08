@@ -9,6 +9,9 @@ siguiendo las políticas académicas aplicables.
 | 2026-12-07 | Agente de IA (Copilot) | Completar criterios de aceptación y escenarios BDD | El agente introdujo detalles como nombre de grupo, unicidad de alias y tratamiento de bloques solapados o contiguos, pero no los dejó uniformes con la propuesta y omitió escenarios para cruce de medianoche, duración inválida de propuestas y bloques solapados/contiguos. La revisión humana pidió unificar las reglas y añadir los escenarios faltantes. | Revisión humana aplicada: se verificó la coherencia entre `docs/propuesta.md` y `spec/spec.md` y se solicitaron las ampliaciones necesarias. |
 | 2026-12-07 | Agente de IA (Copilot) | Verificar el escenario BDD de cruce de medianoche | El agente ajustó el tratamiento interno del bloque, pero no incluyó de forma explícita la comprobación observable de los huecos libres calculados resultantes. La revisión humana pidió incorporar esa comprobación al escenario. | Revisión humana aplicada: se amplió el escenario para validar los huecos libres resultantes. |
 | 2026-12-07 | Agente de IA (Copilot) | Redactar el borrador inicial de la arquitectura del MVP | El agente incluyó eliminar bloques horarios dentro del alcance arquitectónico, aunque `docs/propuesta.md` y `spec/spec.md` solo contemplan agregar y editar bloques. La revisión humana detectó el flujo fuera del MVP y pidió retirarlo para mantener el alcance acotado. | Revisión humana aplicada: se excluyó la eliminación de bloques horarios del alcance arquitectónico del MVP. |
+| 2026-12-07 | Agente de IA (Codex) y Gemini | Implementar migración SQL de Supabase, persistencia local de sesión, repositorio RPC, ViewModels y pantallas de grupos y horarios (Paso 2.2) | Generó el esquema de 4 tablas con RLS y 12 RPC (`20261207220000_campusfree_schema.sql`), el almacén local con `SharedPreferencesAsync`, `SupabaseRepositorioCampus`, `GrupoViewModel`, `HorarioViewModel`, pantallas base y pruebas unitarias. | Revisión humana aplicada: se auditó el código antes del commit, se verificó que `.env` permaneciera fuera de Git y `.env.example` vacío, y se probó el flujo real en Chrome con `--dart-define-from-file=.env`. |
+| 2026-12-07 | Agente de IA (Codex) | Corregir acoplamiento de capas en UI y pérdida de estado en `GrupoViewModel` detectados en auditoría | En la primera versión, `grupos_screen.dart` y `detalle_grupo_screen.dart` recibían `HorarioUseCases` o instanciaban `HorarioViewModel` directamente, y `GrupoViewModel` limpiaba los datos previos antes de completar una recarga remota. | Revisión humana aplicada: se exigió que las pantallas dependan solo de `ViewModel` y que `GrupoViewModel` conserve el estado anterior si falla una recarga, verificándolo con pruebas unitarias. |
+| 2026-12-07 | Gemini | Resolver errores de ejecución en Supabase (`pgcrypto` y firmas RPC en *schema cache*) durante prueba en vivo | Al probar en Chrome con Supabase aparecieron `function gen_random_bytes(integer) does not exist` (por falta del esquema `extensions` en el `search_path`) y un desfase en el nombre del parámetro `p_participante_id` frente a funciones previas en caché. | Revisión humana aplicada: se incluyó `extensions` en el `search_path` de la migración, se limpiaron las definiciones previas en Supabase y se sincronizó la base de datos remota con `20261207220000_campusfree_schema.sql`. |
 | 2026-12-07 | Agente de IA (Copilot) | Alinear el modelo y la autorización de la arquitectura con `spec/spec.md` y la revisión del PR #2 | Se actualizaron los campos conceptuales de `Propuesta`, la normalización y validación de `lugar`, la identificación inicial por UUID local y el flujo previo a persistir en Supabase. | Revisión humana aplicada: se verificó que los cambios documentales se limitaron a arquitectura y trazabilidad. |
 | 2026-12-07 | Agente de IA (Copilot) | Cerrar la observación de seguridad del PR #2 sobre autorizaciones remotas | Se eligió explícitamente un UUID de token de sesión local asociado al alias y se documentó que Supabase debe reforzar la titularidad mediante RLS/políticas o RPC en Postgres. | Revisión humana aplicada: se confirmó que el mecanismo y los controles remotos quedaron definidos sin datos personales reales ni secretos versionados. |
 | 2026-12-07 | Agente de IA (Copilot) | Cerrar la decisión de protección remota del PR #2 | Se concretó el uso de funciones RPC en PostgreSQL/Supabase y se especificó el almacenamiento local del UUID, su envío limitado a ediciones propias y la comparación contra el registro/hash sin exponerlo. | Revisión humana aplicada: se verificó que no quedan alternativas remotas ambiguas ni exposición del token en documentación o persistencia. |
@@ -73,3 +76,20 @@ una recarga completa termine correctamente. Se añadieron pruebas de regresión
 para una recarga parcial fallida y una comprobación arquitectónica que inspecciona
 las pantallas para evitar dependencias directas de casos de uso o construcción
 de ViewModels.
+
+## Ajustes de revisión · Sesiones y estado por grupo
+
+El 7 de diciembre de 2026 se corrigió el reingreso local: una unión con el
+mismo código y alias reutiliza la membresía y su UUID ya guardados, sin emitir
+otra RPC ni generar una credencial nueva. El almacenamiento ahora distingue
+cada membresía mediante grupo e integrante, conserva registros del formato
+anterior y rechaza sustituir el UUID de una membresía existente. La consulta
+de sesión exige ambos identificadores.
+
+Los detalles de grupo se mantienen separados por `grupoId`, con protección
+contra respuestas antiguas y preservación de datos al fallar una recarga del
+mismo grupo. Cada ruta de detalle crea un ViewModel de horario asociado a su
+integrante, y la carga del horario valida conjuntamente `grupoId` y
+`usuarioId`. Se añadieron pruebas de almacenamiento local, reingreso,
+membresías distintas en el mismo grupo, aislamiento entre grupos y navegación
+entre pantallas.

@@ -61,6 +61,7 @@ class _CampusFreeAppState extends State<CampusFreeApp> {
   }
 
   Widget _crearDetalleGrupo(GrupoGuardado grupoGuardado) => _DetalleGrupoRoute(
+    key: ValueKey('${grupoGuardado.grupo.id}:${grupoGuardado.usuario.id}'),
     grupoViewModel: _grupoViewModel,
     grupoGuardado: grupoGuardado,
     horarioUseCases: _horarioUseCases,
@@ -69,6 +70,7 @@ class _CampusFreeAppState extends State<CampusFreeApp> {
 
 class _DetalleGrupoRoute extends StatefulWidget {
   const _DetalleGrupoRoute({
+    super.key,
     required this.grupoViewModel,
     required this.grupoGuardado,
     required this.horarioUseCases,

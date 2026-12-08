@@ -22,7 +22,7 @@ void main() {
         expect(guardado.grupo.nombre, 'Estudio');
         expect(guardado.usuario.alias, 'Sol');
         expect(guardado.sesion.uuid, matches(RegExp(r'^[0-9a-f-]{36}$')));
-        expect(local.grupos[guardado.grupo.id], same(guardado));
+        expect(local.grupos[guardado.usuario.id], same(guardado));
       },
     );
 
@@ -48,12 +48,72 @@ void main() {
         alias: 'Sol',
       );
 
-      expect(await local.obtenerSesion(guardado.grupo.id), guardado.sesion);
+      expect(
+        await local.obtenerSesion(
+          grupoId: guardado.grupo.id,
+          participanteId: guardado.usuario.id,
+        ),
+        guardado.sesion,
+      );
       expect(
         (await casosDeUso.listarGruposLocales()).single.grupo.id,
         'group-1',
       );
     });
+
+    test(
+      'reingresar con el alias local reutiliza la sesión sin otra unión',
+      () async {
+        final remoto = MemoryCampusRepository();
+        final local = MemoryGroupRepository();
+        final casosDeUso = GrupoUseCases(remoto, local);
+        final original = await casosDeUso.crearGrupo(
+          nombre: 'Grupo',
+          alias: 'Luna',
+        );
+        final uuidsGenerados = local.uuidCount;
+
+        final reingreso = await casosDeUso.unirseAlGrupo(
+          codigoInvitacion: original.grupo.codigoInvitacion,
+          alias: original.usuario.alias,
+        );
+
+        expect(reingreso.sesion.uuid, original.sesion.uuid);
+        expect(local.uuidCount, uuidsGenerados);
+        expect(remoto.unionesSolicitadas, 0);
+      },
+    );
+
+    test(
+      'otro alias del mismo grupo conserva ambas membresías locales',
+      () async {
+        final remoto = MemoryCampusRepository();
+        final local = MemoryGroupRepository();
+        final casosDeUso = GrupoUseCases(remoto, local);
+        final primera = await casosDeUso.crearGrupo(
+          nombre: 'Grupo',
+          alias: 'Luna',
+        );
+
+        final segunda = await casosDeUso.unirseAlGrupo(
+          codigoInvitacion: primera.grupo.codigoInvitacion,
+          alias: 'Sol',
+        );
+
+        expect(segunda.grupo.id, primera.grupo.id);
+        expect(segunda.usuario.id, isNot(primera.usuario.id));
+        expect(segunda.sesion.uuid, isNot(primera.sesion.uuid));
+        expect((await casosDeUso.listarGruposLocales()), hasLength(2));
+        expect(
+          await local.obtenerSesion(
+            grupoId: primera.grupo.id,
+            participanteId: primera.usuario.id,
+          ),
+          primera.sesion,
+        );
+        expect(remoto.unionesSolicitadas, 1);
+      },
+    );
   });
 
   group('Casos de uso de horarios', () {

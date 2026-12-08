@@ -35,6 +35,13 @@ class GrupoUseCases {
   }) async {
     _validarTexto(codigoInvitacion, 'El código de invitación');
     _validarTexto(alias, 'El alias');
+    final membresiaLocal = await _repositorioLocal.obtenerPorCodigoYAlias(
+      codigoInvitacion: codigoInvitacion,
+      alias: alias,
+    );
+    if (membresiaLocal != null) {
+      return membresiaLocal;
+    }
     final uuidSesion = _repositorioLocal.generarUuidSesion();
     final membresia = await _repositorio.unirseAlGrupo(
       codigoInvitacion: codigoInvitacion.trim(),

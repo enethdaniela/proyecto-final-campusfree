@@ -18,7 +18,23 @@ class _MiHorarioScreenState extends State<MiHorarioScreen> {
   @override
   void initState() {
     super.initState();
-    unawaited(widget.viewModel.cargar());
+    _cargarAlFinalDelFrame(widget.viewModel);
+  }
+
+  @override
+  void didUpdateWidget(covariant MiHorarioScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.viewModel, widget.viewModel)) {
+      _cargarAlFinalDelFrame(widget.viewModel);
+    }
+  }
+
+  void _cargarAlFinalDelFrame(HorarioViewModel viewModel) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        unawaited(viewModel.cargar());
+      }
+    });
   }
 
   @override

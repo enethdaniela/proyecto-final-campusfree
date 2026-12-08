@@ -11,6 +11,7 @@ import 'package:campusfree/domain/repositories/repositorio_grupos_locales.dart';
 class MemoryGroupRepository implements RepositorioGruposLocales {
   final Map<String, GrupoGuardado> grupos = {};
   int _nextUuid = 0;
+  int get uuidCount => _nextUuid;
 
   @override
   String generarUuidSesion() {
@@ -20,15 +21,40 @@ class MemoryGroupRepository implements RepositorioGruposLocales {
 
   @override
   Future<void> guardar(GrupoGuardado grupoGuardado) async {
-    grupos[grupoGuardado.grupo.id] = grupoGuardado;
+    grupos[grupoGuardado.usuario.id] = grupoGuardado;
   }
 
   @override
-  Future<GrupoGuardado?> obtenerPorId(String grupoId) async => grupos[grupoId];
+  Future<GrupoGuardado?> obtenerPorMembresia({
+    required String grupoId,
+    required String participanteId,
+  }) async => grupos[participanteId]?.grupo.id == grupoId
+      ? grupos[participanteId]
+      : null;
 
   @override
-  Future<SesionParticipante?> obtenerSesion(String grupoId) async =>
-      grupos[grupoId]?.sesion;
+  Future<SesionParticipante?> obtenerSesion({
+    required String grupoId,
+    required String participanteId,
+  }) async => (await obtenerPorMembresia(
+    grupoId: grupoId,
+    participanteId: participanteId,
+  ))?.sesion;
+
+  @override
+  Future<GrupoGuardado?> obtenerPorCodigoYAlias({
+    required String codigoInvitacion,
+    required String alias,
+  }) async {
+    for (final grupo in grupos.values) {
+      if (grupo.grupo.codigoInvitacion.toUpperCase() ==
+              codigoInvitacion.trim().toUpperCase() &&
+          grupo.usuario.alias == alias.trim()) {
+        return grupo;
+      }
+    }
+    return null;
+  }
 
   @override
   Future<List<GrupoGuardado>> listar() async => grupos.values.toList();
@@ -49,10 +75,14 @@ class MemoryCampusRepository implements RepositorioCampus {
   final List<Usuario> _participantes;
   final List<BloqueHorario> _bloques = [];
   final List<PropuestaEncuentro> _propuestas = [];
+  final Map<String, ({Grupo grupo, List<Usuario> integrantes})>
+  detallesPorGrupo = {};
+  final Map<String, List<Horario>> horariosPorGrupo = {};
   bool fallarCrearGrupo = false;
   bool fallarAgregarBloque = false;
   bool fallarObtenerGrupo = false;
   bool fallarListarIntegrantes = false;
+  int unionesSolicitadas = 0;
   int _nextId = 0;
 
   @override
@@ -64,13 +94,14 @@ class MemoryCampusRepository implements RepositorioCampus {
     if (fallarCrearGrupo) {
       throw StateError('No se pudo crear el grupo.');
     }
+    _nextId++;
     _grupo = Grupo(
-      id: 'group-${_nextId + 1}',
+      id: 'group-$_nextId',
       nombre: nombre,
       codigoInvitacion: 'CODE0001',
     );
     final usuario = Usuario(
-      id: 'participant-${_nextId + 1}',
+      id: 'participant-$_nextId',
       grupoId: _grupo.id,
       alias: alias,
     );
@@ -87,6 +118,7 @@ class MemoryCampusRepository implements RepositorioCampus {
     required String alias,
     required String uuidSesion,
   }) async {
+    unionesSolicitadas++;
     if (codigoInvitacion.toUpperCase() != _grupo.codigoInvitacion) {
       throw StateError('No se encontró un grupo con ese código.');
     }
@@ -108,7 +140,7 @@ class MemoryCampusRepository implements RepositorioCampus {
     if (fallarObtenerGrupo) {
       throw StateError('No se pudo cargar el grupo.');
     }
-    return _grupo;
+    return detallesPorGrupo[sesion.grupoId]?.grupo ?? _grupo;
   }
 
   @override
@@ -116,11 +148,14 @@ class MemoryCampusRepository implements RepositorioCampus {
     if (fallarListarIntegrantes) {
       throw StateError('No se pudieron cargar los integrantes.');
     }
-    return List.unmodifiable(_participantes);
+    return List.unmodifiable(
+      detallesPorGrupo[sesion.grupoId]?.integrantes ?? _participantes,
+    );
   }
 
   @override
   Future<List<Horario>> obtenerHorarios(SesionParticipante sesion) async =>
+      horariosPorGrupo[sesion.grupoId] ??
       _participantes
           .map(
             (participante) => Horario(

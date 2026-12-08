@@ -28,7 +28,25 @@ class _DetalleGrupoScreenState extends State<DetalleGrupoScreen> {
   @override
   void initState() {
     super.initState();
-    unawaited(widget.viewModel.cargarDetalle(widget.grupoGuardado.sesion));
+    _cargarDetalleAlFinalDelFrame(widget);
+  }
+
+  @override
+  void didUpdateWidget(covariant DetalleGrupoScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.viewModel, widget.viewModel) ||
+        oldWidget.grupoGuardado.grupo.id != widget.grupoGuardado.grupo.id ||
+        oldWidget.grupoGuardado.usuario.id != widget.grupoGuardado.usuario.id) {
+      _cargarDetalleAlFinalDelFrame(widget);
+    }
+  }
+
+  void _cargarDetalleAlFinalDelFrame(DetalleGrupoScreen screen) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        unawaited(screen.viewModel.cargarDetalle(screen.grupoGuardado.sesion));
+      }
+    });
   }
 
   @override
@@ -38,8 +56,11 @@ class _DetalleGrupoScreenState extends State<DetalleGrupoScreen> {
       body: ListenableBuilder(
         listenable: widget.viewModel,
         builder: (context, _) {
-          final grupo = widget.viewModel.grupo ?? widget.grupoGuardado.grupo;
-          final integrantes = widget.viewModel.integrantes;
+          final detalle = widget.viewModel.detallePara(
+            widget.grupoGuardado.grupo.id,
+          );
+          final grupo = detalle.grupo ?? widget.grupoGuardado.grupo;
+          final integrantes = detalle.integrantes;
           return ListView(
             padding: const EdgeInsets.all(20),
             children: [
@@ -73,11 +94,11 @@ class _DetalleGrupoScreenState extends State<DetalleGrupoScreen> {
                 'Integrantes',
                 style: Theme.of(context).textTheme.titleLarge,
               ),
-              if (widget.viewModel.cargando && integrantes.isEmpty)
+              if (detalle.cargando && integrantes.isEmpty)
                 const LinearProgressIndicator(),
-              if (widget.viewModel.error != null)
+              if (detalle.error != null)
                 Text(
-                  widget.viewModel.error!,
+                  detalle.error!,
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
               for (final integrante in integrantes)

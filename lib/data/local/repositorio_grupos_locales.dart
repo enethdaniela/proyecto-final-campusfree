@@ -10,41 +10,54 @@ import '../../domain/models/sesion_participante.dart';
 import '../../domain/models/usuario.dart';
 import '../../domain/repositories/repositorio_grupos_locales.dart' as contrato;
 
+abstract interface class PreferenciasGrupos {
+  Future<String?> getString(String key);
+
+  Future<List<String>?> getStringList(String key);
+
+  Future<void> setString(String key, String value);
+
+  Future<void> setStringList(String key, List<String> value);
+}
+
 class RepositorioGruposLocales implements contrato.RepositorioGruposLocales {
-  RepositorioGruposLocales({SharedPreferencesAsync? preferencias})
-    : _preferencias = preferencias ?? SharedPreferencesAsync();
+  RepositorioGruposLocales({PreferenciasGrupos? preferencias})
+    : _preferencias =
+          preferencias ?? _SharedPreferencesGrupos(SharedPreferencesAsync());
 
   static const _indiceKey = 'campusfree.grupos';
   static const _grupoKeyPrefix = 'campusfree.grupo.';
 
-  final SharedPreferencesAsync _preferencias;
+  final PreferenciasGrupos _preferencias;
 
   @override
   String generarUuidSesion() => const Uuid().v4();
 
   @override
   Future<void> guardar(GrupoGuardado grupoGuardado) async {
-    final id = grupoGuardado.grupo.id;
     try {
-      await _preferencias.setString(
-        '$_grupoKeyPrefix$id',
-        jsonEncode({
-          'grupo': {
-            'id': id,
-            'nombre': grupoGuardado.grupo.nombre,
-            'codigo_invitacion': grupoGuardado.grupo.codigoInvitacion,
-          },
-          'usuario': {
-            'id': grupoGuardado.usuario.id,
-            'grupo_id': grupoGuardado.usuario.grupoId,
-            'alias': grupoGuardado.usuario.alias,
-          },
-          'uuid': grupoGuardado.sesion.uuid,
-        }),
-      );
       final ids = await _preferencias.getStringList(_indiceKey) ?? [];
-      if (!ids.contains(id)) {
-        await _preferencias.setStringList(_indiceKey, [...ids, id]);
+      String? existingEntry;
+      for (final entry in ids) {
+        final existing = await _readEntry(entry);
+        if (existing.grupo.id == grupoGuardado.grupo.id &&
+            existing.usuario.id == grupoGuardado.usuario.id) {
+          if (existing.sesion.uuid != grupoGuardado.sesion.uuid) {
+            throw StateError(
+              'No se puede reemplazar la sesión guardada para este integrante.',
+            );
+          }
+          existingEntry = entry;
+          break;
+        }
+      }
+
+      final entry =
+          existingEntry ??
+          '$_grupoKeyPrefix${grupoGuardado.grupo.id}.${grupoGuardado.usuario.id}';
+      await _preferencias.setString(entry, _codificar(grupoGuardado));
+      if (existingEntry == null) {
+        await _preferencias.setStringList(_indiceKey, [...ids, entry]);
       }
     } on PlatformException {
       throw StateError('No se pudo guardar la sesión local del grupo.');
@@ -52,19 +65,45 @@ class RepositorioGruposLocales implements contrato.RepositorioGruposLocales {
   }
 
   @override
-  Future<GrupoGuardado?> obtenerPorId(String grupoId) async {
-    final String? encoded;
-    try {
-      encoded = await _preferencias.getString('$_grupoKeyPrefix$grupoId');
-    } on PlatformException {
-      throw StateError('No se pudo recuperar la sesión local del grupo.');
+  Future<GrupoGuardado?> obtenerPorMembresia({
+    required String grupoId,
+    required String participanteId,
+  }) async {
+    final grupos = await listar();
+    for (final guardado in grupos) {
+      if (guardado.grupo.id == grupoId &&
+          guardado.usuario.id == participanteId) {
+        return guardado;
+      }
     }
-    return encoded == null ? null : _decodificar(encoded);
+    return null;
   }
 
   @override
-  Future<SesionParticipante?> obtenerSesion(String grupoId) async =>
-      (await obtenerPorId(grupoId))?.sesion;
+  Future<SesionParticipante?> obtenerSesion({
+    required String grupoId,
+    required String participanteId,
+  }) async => (await obtenerPorMembresia(
+    grupoId: grupoId,
+    participanteId: participanteId,
+  ))?.sesion;
+
+  @override
+  Future<GrupoGuardado?> obtenerPorCodigoYAlias({
+    required String codigoInvitacion,
+    required String alias,
+  }) async {
+    final codigo = codigoInvitacion.trim().toUpperCase();
+    final aliasNormalizado = alias.trim();
+    final grupos = await listar();
+    for (final guardado in grupos) {
+      if (guardado.grupo.codigoInvitacion.toUpperCase() == codigo &&
+          guardado.usuario.alias == aliasNormalizado) {
+        return guardado;
+      }
+    }
+    return null;
+  }
 
   @override
   Future<List<GrupoGuardado>> listar() async {
@@ -75,15 +114,41 @@ class RepositorioGruposLocales implements contrato.RepositorioGruposLocales {
       throw StateError('No se pudieron recuperar los grupos locales.');
     }
     final grupos = <GrupoGuardado>[];
-    for (final id in ids) {
-      final grupo = await obtenerPorId(id);
-      if (grupo == null) {
-        throw StateError('No se pudo recuperar un grupo guardado.');
-      }
-      grupos.add(grupo);
+    for (final entry in ids) {
+      grupos.add(await _readEntry(entry));
     }
     return List.unmodifiable(grupos);
   }
+
+  Future<GrupoGuardado> _readEntry(String entry) async {
+    final preferenceKey = entry.startsWith(_grupoKeyPrefix)
+        ? entry
+        : '$_grupoKeyPrefix$entry';
+    final String? encoded;
+    try {
+      encoded = await _preferencias.getString(preferenceKey);
+    } on PlatformException {
+      throw StateError('No se pudo recuperar la sesión local del grupo.');
+    }
+    if (encoded == null) {
+      throw StateError('No se pudo recuperar un grupo guardado.');
+    }
+    return _decodificar(encoded);
+  }
+
+  String _codificar(GrupoGuardado grupoGuardado) => jsonEncode({
+    'grupo': {
+      'id': grupoGuardado.grupo.id,
+      'nombre': grupoGuardado.grupo.nombre,
+      'codigo_invitacion': grupoGuardado.grupo.codigoInvitacion,
+    },
+    'usuario': {
+      'id': grupoGuardado.usuario.id,
+      'grupo_id': grupoGuardado.usuario.grupoId,
+      'alias': grupoGuardado.usuario.alias,
+    },
+    'uuid': grupoGuardado.sesion.uuid,
+  });
 
   GrupoGuardado _decodificar(String encoded) {
     try {
@@ -134,4 +199,25 @@ class RepositorioGruposLocales implements contrato.RepositorioGruposLocales {
     }
     throw const FormatException();
   }
+}
+
+class _SharedPreferencesGrupos implements PreferenciasGrupos {
+  const _SharedPreferencesGrupos(this._preferencias);
+
+  final SharedPreferencesAsync _preferencias;
+
+  @override
+  Future<String?> getString(String key) => _preferencias.getString(key);
+
+  @override
+  Future<List<String>?> getStringList(String key) =>
+      _preferencias.getStringList(key);
+
+  @override
+  Future<void> setString(String key, String value) =>
+      _preferencias.setString(key, value);
+
+  @override
+  Future<void> setStringList(String key, List<String> value) =>
+      _preferencias.setStringList(key, value);
 }

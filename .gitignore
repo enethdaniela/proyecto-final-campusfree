@@ -15,6 +15,7 @@ id_rsa
 id_ed25519
 
 # Dart / Flutter
+android/local.properties
 .dart_tool/
 .packages
 .pub/

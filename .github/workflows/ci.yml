@@ -23,10 +23,18 @@ jobs:
         run: |
           set -euo pipefail
           git ls-files --error-unmatch -- .env.example > /dev/null
-          for variable in SUPABASE_URL SUPABASE_PUBLISHABLE_KEY; do
-            grep -qx "${variable}=" .env.example
-          done
-          for path in .env .env.local android/key.properties firma.jks privada.pem build/web/index.html; do
+          if ! awk '
+            { sub(/\r$/, "") }
+            /^[[:space:]]*(#|$)/ { next }
+            /^SUPABASE_URL=$/ { urls++; next }
+            /^SUPABASE_ANON_KEY=$/ { keys++; next }
+            { unexpected = 1 }
+            END { exit !(urls == 1 && keys == 1 && !unexpected) }
+          ' .env.example; then
+            echo "La plantilla debe definir una vez SUPABASE_URL y SUPABASE_ANON_KEY, ambas vacías."
+            exit 1
+          fi
+          for path in .env .env.local android/key.properties android/local.properties firma.jks privada.pem build/web/index.html; do
             if ! git check-ignore -q --no-index -- "$path"; then
               echo "Falta excluir $path en .gitignore"
               exit 1

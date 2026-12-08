@@ -17,5 +17,9 @@ el plan de relevos. La comparación de ramas confirmó que la integración
 conserva la especificación de encuentros del #1 y el modelo del #2. La
 revisión detectó diferencias sobre la eliminación de bloques, la duración
 mínima y el uso del token de membresía. Codex preparó las convenciones de
-Dart, la plantilla de entorno y el check de configuración. La revisión humana
-de estos cambios queda pendiente en el PR.
+Dart, la plantilla de entorno y el check de configuración. En su
+[revisión del PR #3](https://github.com/enethdaniela/proyecto-final-campusfree/pull/3#pullrequestreview-6232921532),
+Daniela detectó que el check admitía variables adicionales y que faltaba
+documentar cómo se autorizan las escrituras. A petición suya, Codex ajustó
+la guía, la plantilla y el check, e incluyó `android/local.properties`
+entre los archivos locales que Git debe ignorar.

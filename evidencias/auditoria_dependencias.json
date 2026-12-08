@@ -1,7 +1,7 @@
 {
-  "checked_at_utc": "2026-12-08T17:18:10.023188+00:00",
-  "base_commit": "528d05f9fa41fb99412e07c767111de0dd57700c",
-  "checkout_commit": "bdb5a471950782823d7a2ec9acf65a5a1a8ceac0",
+  "checked_at_utc": "2026-12-08T17:45:09.567464+00:00",
+  "base_commit": "6f08363e554165c14cd76ba29dbb20a7754fbe70",
+  "checkout_commit": "6f08363e554165c14cd76ba29dbb20a7754fbe70",
   "manifest": {
     "path": "pubspec.yaml",
     "sha256": "d41ecc3921b513b8f8227de76cc6c22ce3f4d11c2e95507aa29351e0aec02200",
@@ -68,15 +68,7 @@
       "metadata_url": "https://pub.dev/api/packages/flutter_lints",
       "license": "BSD-3-Clause",
       "archive_sha256": "3105dc8492f6183fb076ccf1f351ac3d60564bff92e20bfc4af9cc1651f4e7e1",
-      "advisories": [],
-      "repository_status": {
-        "repository": "flutter/packages",
-        "archived": false,
-        "disabled": false,
-        "pushed_at": "2026-12-08T15:54:41Z",
-        "html_url": "https://github.com/flutter/packages",
-        "checked_at_utc": "2026-12-08T17:18:41.438132+00:00"
-      }
+      "advisories": []
     },
     {
       "name": "lints",
@@ -377,15 +369,7 @@
       "metadata_url": "https://pub.dev/api/packages/uuid",
       "license": "MIT",
       "archive_sha256": "9b129329f58692f6e6578329498a8fe9fbe98f090beb764ffbb8ee2eadd01dcd",
-      "advisories": [],
-      "repository_status": {
-        "repository": "daegalus/dart-uuid",
-        "archived": false,
-        "disabled": false,
-        "pushed_at": "2026-12-04T11:00:09Z",
-        "html_url": "https://github.com/daegalus/dart-uuid",
-        "checked_at_utc": "2026-12-08T17:18:40.548863+00:00"
-      }
+      "advisories": []
     },
     {
       "name": "fixnum",
@@ -426,15 +410,7 @@
       "metadata_url": "https://pub.dev/api/packages/supabase_flutter",
       "license": "MIT",
       "archive_sha256": "48bbde226e68bdb293020859a1bfa42d0f3bd2239992fba0ec4f9194cbb842e6",
-      "advisories": [],
-      "repository_status": {
-        "repository": "supabase/supabase-flutter",
-        "archived": false,
-        "disabled": false,
-        "pushed_at": "2026-12-08T15:57:19Z",
-        "html_url": "https://github.com/supabase/supabase-flutter",
-        "checked_at_utc": "2026-12-08T17:18:42.185450+00:00"
-      }
+      "advisories": []
     },
     {
       "name": "web",
@@ -475,15 +451,7 @@
       "metadata_url": "https://pub.dev/api/packages/shared_preferences",
       "license": "BSD-3-Clause",
       "archive_sha256": "1e85e0dccf5b4a016077fea7dfbb4a7cb39c759ac1596fcf60c06deadb7da91f",
-      "advisories": [],
-      "repository_status": {
-        "repository": "flutter/packages",
-        "archived": false,
-        "disabled": false,
-        "pushed_at": "2026-12-08T15:54:41Z",
-        "html_url": "https://github.com/flutter/packages",
-        "checked_at_utc": "2026-12-08T17:18:41.438132+00:00"
-      }
+      "advisories": []
     },
     {
       "name": "shared_preferences_windows",
@@ -1134,13 +1102,5 @@
     "Las fechas de publicación y la marca de discontinuación proceden de pub.dev.",
     "La existencia de una versión más reciente no implica una vulnerabilidad.",
     "El SDK se registra por separado y no se consulta como versión 0.0.0 en Pub."
-  ],
-  "sdk": {
-    "flutter": "3.47.7",
-    "dart": "3.13.5",
-    "framework_commit": "abaf9c523780a608bd46686fd5e53740a07077f8",
-    "source": "https://github.com/flutter/flutter/releases/tag/3.47.7",
-    "license": "BSD-3-Clause",
-    "license_sha256": "a3a9fd82f800a47377f7d3f60c60a5c91cae0495be8f329031e1448ce0f5dab9"
-  }
+  ]
 }

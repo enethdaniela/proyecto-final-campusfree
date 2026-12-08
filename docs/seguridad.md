@@ -1,23 +1,20 @@
-# Seguridad y auditoría del paso 5.1
+# Seguridad y cierre documental del paso 5.2
 
 ## Alcance y resultado
 
 Auditoría realizada el 8 de diciembre de 2026 sobre `main` en
-`528d05f9fa41fb99412e07c767111de0dd57700c`, que incorpora el PR #7,
-y el historial alcanzable de las referencias disponibles tras actualizar
-GitHub. El checkout de auditoría es
-`bdb5a471950782823d7a2ec9acf65a5a1a8ceac0`. Los controles del PR #8
-(`d16cf87`) y del PR #9 (`cedfc25`) siguen identificados como candidatos
-pendientes de integración en `main`. La rama de seguridad incorpora el
-PR #9 para resolver su dependencia de bitácora. El corte precede al commit que publica los
-informes regenerados y queda registrado con sus referencias exactas.
+`6f08363e554165c14cd76ba29dbb20a7754fbe70`, con los PR #7, #8, #9 y #10
+integrados. La rama `feat/paso-5-2-cierre-seguridad` partió de ese mismo
+commit y estaba limpia al iniciar la revisión. El alcance comprende las
+referencias locales y remotas de ramas disponibles en el clon y sus 50
+commits alcanzables. Gitleaks 8.30.1 examinó 30 commits; sus ocho coincidencias
+se verificaron como UUID ficticios de pruebas. No se encontraron nombres de
+archivos sensibles en el historial revisado.
 
 Se consultaron las 79 dependencias alojadas resueltas por `pubspec.lock`.
-OSV devolvió cero paquetes con avisos aplicables. Se examinaron 43 commits con
-Gitleaks 8.30.1 y una revisión de rutas sensibles. Sus ocho coincidencias
-corresponden a UUID ficticios de pruebas. La revisión manual conserva una
-incidencia de invitación expuesta previamente, cuya invalidación sigue sin
-verificarse.
+OSV devolvió cero paquetes con avisos aplicables. La incidencia histórica
+SEC-01 sigue sin poder cerrarse: no se confirmó la invalidación del código de
+invitación en Supabase.
 
 - [Inventario y consulta de dependencias](../evidencias/auditoria_dependencias.json)
 - [Alcance e incidencias del historial](../evidencias/auditoria_historial.json)
@@ -51,9 +48,9 @@ ese acceso y debe compartirse solo con los integrantes previstos.
 | Confirmaciones simultáneas o disponibilidad modificada al crear | Bloqueo del grupo en las RPC de escritura y bloqueo de la propuesta al confirmar | Falta una prueba de concurrencia contra PostgreSQL real |
 | Robar el UUID del navegador o del dispositivo | El token queda fuera de logs y respuestas; su representación de depuración lo oculta | SharedPreferences y almacenamiento web guardan texto accesible al usuario local; un script del mismo origen podría leerlo. El UUID carece de caducidad y de revocación desde la app |
 | Adivinar códigos o crear miembros y grupos masivamente | El código se genera con aleatoriedad de `pgcrypto` y el alias es único por grupo | El código actual tiene 32 bits; las RPC de alta públicas carecen de rate limiting |
-| Leer secretos o salir de la raíz mediante MCP | El candidato del PR #8 resuelve rutas, comprueba pertenencia a la raíz y filtra nombres sensibles | El proceso conserva permisos del usuario; un nombre de archivo permitido puede contener información sensible |
+| Leer secretos o salir de la raíz mediante MCP | El servidor de solo lectura del PR #8 resuelve rutas, comprueba pertenencia a la raíz y filtra nombres sensibles | El proceso conserva permisos del usuario; un nombre de archivo permitido puede contener información sensible |
 | Instrucciones maliciosas en archivos leídos por el agente | El servidor MCP expone operaciones de lectura y la revisión humana examina cambios en PR | El contenido leído es entrada del agente y requiere evaluación como datos del repositorio |
-| Incorporar una dependencia o cambio inseguro | Lockfile, análisis, pruebas y revisión cruzada; hook de calidad candidato en PR #9 | El hook local es configurable; la consulta de avisos refleja la fecha del informe |
+| Incorporar una dependencia o cambio inseguro | Lockfile, análisis, pruebas y revisión cruzada; el hook de calidad del PR #9 está integrado | El hook local es configurable; la consulta de avisos refleja la fecha del informe |
 
 ## Validación de entradas
 
@@ -82,11 +79,14 @@ validación remota es necesaria para las peticiones de clientes modificados.
 ## Mínimo privilegio de base de datos y MCP
 
 La migración habilita RLS en `groups`, `participants`, `time_blocks` y
-`proposals`, y revoca el acceso directo de `anon` y `authenticated`.
-Las doce RPC usan `SECURITY DEFINER`, tienen `search_path` fijado y
-comprueban la sesión dentro de su cuerpo. Su ejecución se revoca de
-`PUBLIC` y se concede a los roles de cliente previstos. La función de
-hash queda en el esquema `private` con ejecución revocada al cliente.
+`proposals`, sin políticas de acceso directo, y revoca los permisos de tabla
+de `anon` y `authenticated`. La revisión estática confirmó 12 RPC con
+`SECURITY DEFINER`, las 12 con `search_path` fijado, y 12 revocaciones de
+ejecución a `PUBLIC`/roles de cliente seguidas de concesiones explícitas a
+`anon` y `authenticated`. Las diez RPC posteriores de lectura/escritura
+validan el hash de sesión y la pertenencia al grupo en sus cuerpos; las dos
+RPC de creación/unión validan la sesión y establecen la membresía. La función
+de hash queda en el esquema `private` con ejecución revocada al cliente.
 
 Una función `SECURITY DEFINER` puede acceder con los privilegios de su
 propietario. Por ello la comprobación de titularidad en cada RPC es parte
@@ -94,19 +94,22 @@ del control, junto con RLS y los GRANT. Antes de liberar se debe comparar
 la instalación remota con la migración y comprobar permisos efectivos.
 
 El servidor del [PR #8](https://github.com/enethdaniela/proyecto-final-campusfree/pull/8)
-expone `list_project_entries` y `read_project_file`. Las comprobaciones del
-revisor por stdio validaron lectura de migración y rechazo de rutas externas,
-`.env` y archivos ficticios de llaves. El filtro limita la superficie de
-lectura a nivel de aplicación. Los permisos del proceso son los del usuario
-que lo inicia. Se debe revisar el contenido expuesto y la configuración MCP.
+expone `list_project_entries` y `read_project_file`. La configuración
+versionada es stdio y no incluye credenciales. La evidencia disponible muestra
+la configuración activa y un resumen de `tools/list` y de una lectura de la
+migración; no es una traza exportada directamente del cliente MCP. El filtro
+limita la superficie de lectura a nivel de aplicación. Los permisos del
+proceso son los del usuario que lo inicia. La evidencia primaria de ejecución
+MCP queda pendiente si el equipo mantiene ese requisito.
 
 ## Secretos e historial
 
-El escaneo incluyó todas las referencias registradas en
-`auditoria_historial.json`. Gitleaks se descargó de su distribución
-oficial y el ZIP se comparó con su checksum publicado. El informe versionado
-conserva regla, archivo, línea, commit y clasificación. Los valores detectados
-se excluyeron de la evidencia pública.
+El escaneo de Gitleaks incluyó las referencias locales y remotas de ramas
+registradas en `auditoria_historial.json`. La versión 8.30.1 se descargó de
+su distribución oficial y el ZIP se comparó con su checksum publicado. El
+informe versionado conserva regla, archivo, línea, commit y clasificación.
+Los valores detectados y las rutas locales se excluyeron de la evidencia
+pública.
 
 La revisión de rutas de todos los objetos alcanzables encontró cero archivos
 `.env`, llaves privadas o material de firma con los nombres y extensiones
@@ -166,9 +169,9 @@ Con el lockfile del commit auditado, ejecuta los siguientes comandos.
 
 ```sh
 flutter pub get --enforce-lockfile
-python tools/audit_dependencies.py --base-ref origin/main
-flutter analyze --fatal-infos --fatal-warnings
-flutter test
+python tools/audit_dependencies.py --base-ref main
+flutter analyze --no-pub --fatal-infos --fatal-warnings
+flutter test --no-pub
 ```
 
 El script consulta pub.dev y OSV con nombres y versiones públicos y escribe
@@ -185,26 +188,49 @@ el siguiente comando desde el clon actualizado.
 
 ```sh
 git fetch origin
-gitleaks git --log-opts="--all" --redact=100 --no-banner --no-color .
+gitleaks git --log-opts="--branches --remotes" --redact=100 --no-banner --no-color .
 ```
 
-El hook del checkout consolidado comprobó el formato, el análisis estricto
-y las 66 pruebas, incluidas las cuatro propiedades incorporadas del PR #9.
-Todas las comprobaciones pasaron localmente.
+En el cierre del paso 5.2 se ejecutaron el análisis estricto solicitado y
+`flutter test --no-pub`: el análisis no informó problemas y pasaron las 66
+pruebas locales. Las pruebas de dominio incluyen rechazo de datos de
+integrantes de otro grupo; no son una comprobación de autorización contra
+PostgreSQL desplegado. La revisión estática de la migración confirmó cuatro
+tablas con RLS, permisos directos revocados, 12 RPC con `SECURITY DEFINER`,
+`search_path` fijado y permisos de ejecución explícitos. Las claves
+foráneas compuestas y los filtros por `grupo_id` restringen las relaciones y
+consultas al mismo grupo. Ninguna de estas comprobaciones sustituye la
+verificación de los permisos efectivos del proyecto Supabase.
 
-El código de salida 1 indica coincidencias que requieren clasificación.
-La evidencia pública de esta auditoría excluye valores y fragmentos detectados.
+El análisis y las pruebas locales se ejecutaron con Flutter 3.47.1 y Dart
+3.13.1 mediante `--no-pub`; el SDK Dart local es inferior a la restricción
+`^3.13.5`. El auditor de dependencias se ejecutó con Dart 3.13.5 compatible,
+sin cambiar los manifiestos ni el SDK del proyecto. CI mantiene Flutter 3.47.7.
 
-## Verificaciones pendientes para el cierre
+El código de salida 1 indica coincidencias. Las ocho del corte se clasificaron
+como UUID ficticios de pruebas; la evidencia pública omite sus valores.
 
-- Confirmar la invalidación de SEC-01 en Supabase.
-- Verificar en la instalación real los permisos de tablas y RPC y el rechazo
-  de acceso cruzado entre integrantes y grupos.
-- Revisar los cambios finales de los PR #8 y #9 al integrarlos, y actualizar
-  el alcance si difieren de los commits candidatos registrados.
-- Completar la evidencia de ejecución MCP solicitada en el PR #8; su conflicto
-  previo de bitácora ya se resolvió en `d16cf87`.
-- Mantener la prueba contra Supabase real pendiente según la indicación del usuario.
+## Estado de los puntos de cierre al 8 de diciembre de 2026
+
+- **SEC-01 — pendiente, bloqueada por acceso administrativo.** La referencia
+  al código de invitación se retiró del contenido actual y de publicaciones
+  propias; su valor no se reproduce aquí ni en los informes. La persona
+  administradora de Supabase debe invalidarlo y comprobar que el anterior
+  ya no permite unirse.
+- **Tablas, RLS, RPC y aislamiento entre grupos — verificación estática
+  cerrada; verificación de despliegue pendiente.** Se revisaron las cuatro
+  tablas, los permisos directos, las doce RPC y sus comprobaciones de
+  membresía/grupo en la migración actual. Hay pruebas locales del rechazo de
+  datos de otro grupo en el dominio. No se verificaron los permisos efectivos
+  ni la denegación de RPC cruzadas en la base desplegada.
+- **Supabase real — pendiente por instrucción expresa del usuario.** No se
+  ejecutaron consultas ni pruebas de lectura/escritura contra el proyecto
+  real. La verificación remota queda bloqueada hasta autorización expresa.
+- **Evidencia MCP del PR #8 — parcialmente documentada, requisito primario
+  pendiente.** Las imágenes versionadas muestran configuración/ejecución y un
+  resumen de llamada; no equivalen a una exportación primaria del cliente.
+- **Integración de PR #7, #8, #9 y #10 — cerrada.** Los cuatro merges están
+  incluidos en el commit base auditado `6f08363`.
 
 ## Fuentes
 

@@ -1,37 +1,61 @@
 {
   "audit_date": "2026-12-08",
-  "checked_at_utc": "2026-12-08T17:18:48.082154+00:00",
-  "base_commit": "528d05f9fa41fb99412e07c767111de0dd57700c",
-  "checkout_commit": "bdb5a471950782823d7a2ec9acf65a5a1a8ceac0",
-  "scope": "Todos los commits alcanzables desde las referencias locales y remotas disponibles tras git fetch origin; corte anterior al commit que publica este informe.",
-  "commit_count": 43,
+  "checked_at_utc": "2026-12-08T17:44:31.084406+00:00",
+  "base_commit": "6f08363e554165c14cd76ba29dbb20a7754fbe70",
+  "checkout_commit": "6f08363e554165c14cd76ba29dbb20a7754fbe70",
+  "scope": "Commits alcanzables desde las referencias refs/heads y refs/remotes disponibles; excluye referencias internas del agente.",
+  "commit_count": 50,
+  "integrated_pull_requests": [
+    {
+      "number": 7,
+      "merge_commit": "528d05f9fa41fb99412e07c767111de0dd57700c"
+    },
+    {
+      "number": 8,
+      "merge_commit": "49816740112e359be461d55383153183de99ef53"
+    },
+    {
+      "number": 9,
+      "merge_commit": "4fd8e517ebc067f867417652152c9973583f2633"
+    },
+    {
+      "number": 10,
+      "merge_commit": "6f08363e554165c14cd76ba29dbb20a7754fbe70"
+    }
+  ],
   "references": [
-    "refs/heads/codex/chore/agents-y-seguridad-base f10c778233f0a98c32b7e7c393028ec1064566dd",
-    "refs/heads/codex/docs/seguridad-y-auditoria bdb5a471950782823d7a2ec9acf65a5a1a8ceac0",
-    "refs/heads/codex/feat/algoritmo-huecos-y-tests 7daf916ab765d4fb123dbb1fe11d058a8da8a942",
-    "refs/heads/codex/feat/bloque-avanzado-e-investigacion cedfc250e72ac009736d64de39cf751435eedd96",
+    "refs/heads/chore/estructura-inicial 5a6113acad20c66f6453968c422c635389f8b4ac",
+    "refs/heads/codex/chore/agents-y-seguridad-base 0b23d80dcd0803d02816d2d216b71e61487ff8f9",
+    "refs/heads/codex/feat/algoritmo-huecos-y-tests 15089f7711e9a52fbf291d4a8c12499eb80f739b",
     "refs/heads/codex/feat/esqueleto-y-ci 6553c49a832cac11985c43922c8c8393b7d8df39",
-    "refs/heads/codex/reconciliar-arquitectura 8a36d1afc2dfa98e2533fde1c4ba6b9b7d9062d0",
-    "refs/heads/main 5a6113acad20c66f6453968c422c635389f8b4ac",
-    "refs/remotes/origin/HEAD 528d05f9fa41fb99412e07c767111de0dd57700c",
+    "refs/heads/docs/arquitectura-inicial 67ed1bf92e1f5d32fa66caa0dd2d40da035e17c9",
+    "refs/heads/docs/mcp-y-bitacora-ia 298e4b1e7b797799c44e295511910d09356fa872",
+    "refs/heads/docs/propuesta-y-spec 00e29564e7357f6d202d63b98769d6c0ca2d6cce",
+    "refs/heads/feat/flujo-completo-y-widget-tests 32604d08a49e06b21a482cad6ed78d0f1f928d75",
+    "refs/heads/feat/paso-5-2-cierre-seguridad 6f08363e554165c14cd76ba29dbb20a7754fbe70",
+    "refs/heads/feat/supabase-y-horarios f2bfd68fe02a0ec26d0d1bf6be11dacab2409abb",
+    "refs/heads/main 6f08363e554165c14cd76ba29dbb20a7754fbe70",
+    "refs/heads/revision-paso-4-2 2e1410c9e01d103a60a0644e8444c3fece71b509",
+    "refs/remotes/origin/HEAD 6f08363e554165c14cd76ba29dbb20a7754fbe70",
     "refs/remotes/origin/codex/chore/agents-y-seguridad-base f10c778233f0a98c32b7e7c393028ec1064566dd",
-    "refs/remotes/origin/codex/docs/seguridad-y-auditoria a74e41e48fe4275aad682ce71a90d2f3ca4602e3",
+    "refs/remotes/origin/codex/docs/seguridad-y-auditoria 65d7bb2b8248d72a636f3ae84506a25d37bd93a3",
     "refs/remotes/origin/codex/feat/algoritmo-huecos-y-tests 7daf916ab765d4fb123dbb1fe11d058a8da8a942",
-    "refs/remotes/origin/codex/feat/bloque-avanzado-e-investigacion cedfc250e72ac009736d64de39cf751435eedd96",
+    "refs/remotes/origin/codex/feat/bloque-avanzado-e-investigacion b598e6c00cd0117cf819107cd352cc7b102167d5",
     "refs/remotes/origin/codex/feat/esqueleto-y-ci 6553c49a832cac11985c43922c8c8393b7d8df39",
     "refs/remotes/origin/docs/arquitectura-inicial 8a36d1afc2dfa98e2533fde1c4ba6b9b7d9062d0",
-    "refs/remotes/origin/docs/mcp-y-bitacora-ia d16cf87f25bc15fdb1fc37ec71f24b5215dc2847",
+    "refs/remotes/origin/docs/mcp-y-bitacora-ia 298e4b1e7b797799c44e295511910d09356fa872",
     "refs/remotes/origin/docs/propuesta-y-spec 00e29564e7357f6d202d63b98769d6c0ca2d6cce",
     "refs/remotes/origin/feat/flujo-completo-y-widget-tests 32604d08a49e06b21a482cad6ed78d0f1f928d75",
     "refs/remotes/origin/feat/supabase-y-horarios f2bfd68fe02a0ec26d0d1bf6be11dacab2409abb",
-    "refs/remotes/origin/main 528d05f9fa41fb99412e07c767111de0dd57700c"
+    "refs/remotes/origin/main 6f08363e554165c14cd76ba29dbb20a7754fbe70"
   ],
   "scanner": {
     "name": "gitleaks",
     "version": "8.30.1",
-    "release_url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/",
+    "release_url": "https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1",
     "archive_sha256": "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e",
     "redaction_percent": 100,
+    "commits_scanned": 30,
     "exit_code": 1
   },
   "scanner_findings": [
@@ -41,7 +65,7 @@
       "File": "test/data/repositorio_grupos_locales_test.dart",
       "StartLine": 20,
       "Commit": "f2bfd68fe02a0ec26d0d1bf6be11dacab2409abb",
-      "classification": "UUID ficticio constante de una prueba automatizada con repositorios de memoria."
+      "classification": "UUID v4 ficticio constante de una prueba automatizada; valor omitido."
     },
     {
       "RuleID": "generic-api-key",
@@ -49,7 +73,7 @@
       "File": "test/data/repositorio_grupos_locales_test.dart",
       "StartLine": 25,
       "Commit": "f2bfd68fe02a0ec26d0d1bf6be11dacab2409abb",
-      "classification": "UUID ficticio constante de una prueba automatizada con repositorios de memoria."
+      "classification": "UUID v4 ficticio constante de una prueba automatizada; valor omitido."
     },
     {
       "RuleID": "generic-api-key",
@@ -57,7 +81,7 @@
       "File": "test/data/repositorio_grupos_locales_test.dart",
       "StartLine": 57,
       "Commit": "f2bfd68fe02a0ec26d0d1bf6be11dacab2409abb",
-      "classification": "UUID ficticio constante de una prueba automatizada con repositorios de memoria."
+      "classification": "UUID v4 ficticio constante de una prueba automatizada; valor omitido."
     },
     {
       "RuleID": "generic-api-key",
@@ -65,7 +89,7 @@
       "File": "test/data/repositorio_grupos_locales_test.dart",
       "StartLine": 66,
       "Commit": "f2bfd68fe02a0ec26d0d1bf6be11dacab2409abb",
-      "classification": "UUID ficticio constante de una prueba automatizada con repositorios de memoria."
+      "classification": "UUID v4 ficticio constante de una prueba automatizada; valor omitido."
     },
     {
       "RuleID": "generic-api-key",
@@ -73,7 +97,7 @@
       "File": "test/data/repositorio_grupos_locales_test.dart",
       "StartLine": 84,
       "Commit": "f2bfd68fe02a0ec26d0d1bf6be11dacab2409abb",
-      "classification": "UUID ficticio constante de una prueba automatizada con repositorios de memoria."
+      "classification": "UUID v4 ficticio constante de una prueba automatizada; valor omitido."
     },
     {
       "RuleID": "generic-api-key",
@@ -81,7 +105,7 @@
       "File": "test/widget_test.dart",
       "StartLine": 22,
       "Commit": "f2bfd68fe02a0ec26d0d1bf6be11dacab2409abb",
-      "classification": "UUID ficticio constante de una prueba automatizada con repositorios de memoria."
+      "classification": "UUID v4 ficticio constante de una prueba automatizada; valor omitido."
     },
     {
       "RuleID": "generic-api-key",
@@ -89,7 +113,7 @@
       "File": "test/widget_test.dart",
       "StartLine": 29,
       "Commit": "f2bfd68fe02a0ec26d0d1bf6be11dacab2409abb",
-      "classification": "UUID ficticio constante de una prueba automatizada con repositorios de memoria."
+      "classification": "UUID v4 ficticio constante de una prueba automatizada; valor omitido."
     },
     {
       "RuleID": "generic-api-key",
@@ -97,14 +121,14 @@
       "File": "test/domain/models_test.dart",
       "StartLine": 159,
       "Commit": "6553c49a832cac11985c43922c8c8393b7d8df39",
-      "classification": "UUID ficticio constante de una prueba automatizada con repositorios de memoria."
+      "classification": "UUID v4 ficticio constante de una prueba automatizada; valor omitido."
     }
   ],
   "sensitive_file_paths": [],
   "manual_findings": [
     {
       "kind": "invitation_code_in_history",
-      "status": "Retirado de los archivos actuales; invalidación en Supabase sin confirmar.",
+      "status": "Retirado del ?rbol actual; invalidaci?n en Supabase sin confirmar (SEC-01).",
       "introduced_commit": "15089f7711e9a52fbf291d4a8c12499eb80f739b",
       "remediation_commit": "7daf916ab765d4fb123dbb1fe11d058a8da8a942",
       "files": [
@@ -114,13 +138,14 @@
     }
   ],
   "limits": [
-    "Detección por patrones y revisión de rutas. Un resultado sin coincidencias no demuestra ausencia de todos los secretos posibles.",
-    "La auditoría no valida ni usa credenciales encontradas.",
-    "Las evidencias públicas omiten valores y fragmentos de credenciales."
+    "Detecci?n por patrones y revisi?n de rutas; la ausencia de coincidencias no demuestra ausencia de todos los secretos posibles.",
+    "No se usaron ni validaron credenciales.",
+    "Los valores detectados, c?digos de invitaci?n y rutas locales sensibles se omiten de la evidencia.",
+    "La revisi?n es est?tica; no acredita el estado de permisos en la instancia Supabase desplegada."
   ],
   "reviewed_test_fixtures": 8,
   "source_checks": {
-    "kind": "Comprobación estática del código y de exclusiones de Git, sin conexión a Supabase.",
+    "kind": "Revisi?n est?tica de migraci?n, archivos versionados y exclusiones de Git; sin conexi?n a Supabase.",
     "migration_sha256": "e3f5862d37dbfa0d7d73a78f979acdca5d3949dd324c859a14cd5a83b97b100e",
     "rls_tables": [
       "groups",
@@ -128,6 +153,8 @@
       "time_blocks",
       "proposals"
     ],
+    "rls_enabled_count": 4,
+    "rls_allow_policies_defined": 0,
     "direct_table_access_revoked_for": [
       "anon",
       "authenticated"
@@ -148,11 +175,20 @@
     ],
     "security_definer_count": 12,
     "pinned_rpc_search_path_count": 12,
+    "rpc_execute_revokes_count": 12,
+    "rpc_execute_grants_count": 12,
+    "cross_group_isolation": "Diez RPC para membres?as existentes validan hash de sesi?n y grupo; dos RPC de alta validan la sesi?n y establecen la membres?a. Tres claves for?neas compuestas y los filtros por grupo_id impiden relaciones cruzadas.",
+    "cross_group_local_domain_test": "test/domain/huecos_use_cases_test.dart",
+    "cross_group_remote_test": "Pendiente por instrucci?n expresa del usuario; no se conect? a Supabase real.",
     "env_template_empty": true,
     "git_exclusions_checked": true,
-    "mcp_candidate_commit": "d16cf87f25bc15fdb1fc37ec71f24b5215dc2847",
-    "quality_hook_candidate_commit": "cedfc250e72ac009736d64de39cf751435eedd96",
-    "mcp_script_sha256": "70f57e1df4dcfd3b68421e5e4d1ce25943f01e00117215f7624b26b2679ecc68",
-    "quality_hook_sha256": "82a57ccd4f5036f4e18132d79151f1ced1272dc9040ddf346590c97f8f25c2a2"
+    "historically_sensitive_filename_match_count": 0,
+    "mcp_candidate_commit": "49816740112e359be461d55383153183de99ef53",
+    "quality_hook_candidate_commit": "4fd8e517ebc067f867417652152c9973583f2633",
+    "mcp_script_sha256": "1ca80f3876738ed00be211a79a1b4ed028a8de9ad9d4cc3ae6c4749823433cc8",
+    "quality_hook_sha256": "82a57ccd4f5036f4e18132d79151f1ced1272dc9040ddf346590c97f8f25c2a2",
+    "cross_group_bootstrap_rpc_count": 2,
+    "cross_group_member_rpc_count": 10,
+    "composite_group_foreign_key_count": 3
   }
 }

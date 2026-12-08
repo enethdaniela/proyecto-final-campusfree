@@ -210,3 +210,26 @@ simulación de integración, se incorporó el PR #9 en la rama de seguridad
 conservando todos los registros. El hook verificó formato, análisis estricto
 y 66 pruebas del checkout consolidado. Se regeneraron ambos informes sobre
 ese checkout. La prueba contra Supabase real sigue pendiente en esta revisión.
+
+## Paso 5.2 · Persona B
+
+El 8 de diciembre de 2026 se cerró la revisión documental sobre `main` en
+`6f08363e554165c14cd76ba29dbb20a7754fbe70`, que integra los PR #7, #8, #9 y
+#10. La rama de trabajo partió de ese commit. Se regeneraron las auditorías de
+dependencias y de historial: 79 versiones alojadas, cero avisos OSV y ocho
+coincidencias de Gitleaks 8.30.1 verificadas como UUID ficticios de pruebas.
+Los informes no incluyen sus valores, códigos de invitación ni rutas locales.
+
+La revisión estática confirmó RLS y revocación de acceso directo en las cuatro
+tablas, así como las 12 RPC con `SECURITY DEFINER`, `search_path` fijado,
+validación de sesión/grupo y permisos de ejecución explícitos. El análisis
+estricto y las 66 pruebas locales pasaron. Por instrucción del usuario no se
+hicieron llamadas ni pruebas contra Supabase real; quedan pendientes la
+validación de permisos desplegados y de acceso cruzado remoto. SEC-01 sigue
+pendiente de invalidación administrativa. La evidencia MCP del PR #8 conserva
+configuración y resumen, pero falta la traza primaria si el equipo mantiene
+ese requisito.
+
+Verificación humana documentada: el usuario confirmó que las pruebas contra
+Supabase real deben seguir pendientes. El cierre documental no presenta como
+verificados los permisos de producción ni la invalidación de SEC-01.

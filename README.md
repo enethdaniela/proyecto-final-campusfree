@@ -6,24 +6,42 @@ uso de MCP, investigación y retrospectiva antes de implementar la aplicación.
 
 ## Estado
 
-Actualmente el proyecto está en fase de definición. No hay código de
-aplicación ni decisiones técnicas definitivas.
+La base Flutter web del paso 2.1 incluye modelos de dominio, contratos de
+persistencia y una pantalla inicial. La conexión a Supabase y las pantallas
+de grupos y horarios corresponden al paso 2.2.
 
 ## Estructura
 
 - `docs/`: documentación y registros del proyecto.
 - `spec/`: especificaciones funcionales y técnicas.
-- `lib/`: código de la aplicación Flutter (pendiente).
-- `test/`: pruebas (pendientes).
-- `.github/workflows/`: automatizaciones de CI (pendientes).
+- `lib/`: código de la aplicación Flutter por capas.
+- `test/`: pruebas de modelos y arranque.
+- `.github/workflows/`: configuración base, análisis, pruebas y build web.
 - `evidencias/`: evidencias del trabajo universitario.
 
-## Inicio
+## Ejecución local
 
-Completa primero la propuesta y las decisiones técnicas en `docs/`. Antes de
-implementar, acuerda el alcance, la arquitectura y las dependencias con el
-equipo. Cuando se defina la configuración local, copia `.env.example` a `.env`
-y completa únicamente valores locales; nunca compartas ese archivo.
+Instala Flutter 3.47.7, que incluye Dart 3.13.5. Desde la raíz del repositorio
+ejecuta los siguientes comandos.
+
+```sh
+flutter pub get --enforce-lockfile
+flutter run -d chrome
+```
+
+Para verificar y compilar el mismo artefacto que CI, ejecuta estos comandos.
+
+```sh
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze --fatal-infos --fatal-warnings
+flutter test
+flutter build web --release
+```
+
+GitHub Actions publica `campusfree-web` con el contenido de `build/web/`.
+Descarga y descomprime el artefacto y sírvelo mediante un servidor HTTP.
+La pantalla inicial se ejecuta sin configuración remota. En el paso de
+persistencia se usarán `SUPABASE_URL` y `SUPABASE_ANON_KEY` de la plantilla.
 
 ## Documentación
 

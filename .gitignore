@@ -3,7 +3,19 @@
 .env.*
 !.env.example
 
+# Private keys and signing material
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+key.properties
+id_rsa
+id_ed25519
+
 # Dart / Flutter
+android/local.properties
 .dart_tool/
 .packages
 .pub/

@@ -47,3 +47,29 @@ Durante la verificación, el analizador detectó que la pantalla inicial usaba
 un constructor sin soporte de `const` dentro de un árbol constante. Se
 corrigió con un widget de tamaño fijo compatible. El análisis estricto y
 las 12 pruebas pasaron después del ajuste.
+
+## Paso 2.2 · Integración con Supabase y horarios
+
+El 7 de diciembre de 2026 se usó Copilot para implementar la persistencia
+local y remota, las doce RPC protegidas por RLS, los casos de uso, los
+ViewModels y las pantallas iniciales de grupos y horarios. Se conservaron los
+UUID de sesión únicamente en preferencias locales y se añadieron pruebas con
+un repositorio en memoria. Las dependencias y sus licencias se contrastaron
+con pub.dev y la documentación de sus mantenedores. `dart format`,
+`flutter analyze`, `flutter test` (21 pruebas) y `flutter build web`
+finalizaron correctamente con Flutter 3.47.1/Dart 3.13.1, el SDK disponible
+en el entorno; para validar aquí se relajó temporalmente el mínimo de SDK
+durante la resolución de paquetes y se restauraron el manifiesto y el lockfile
+al requisito 3.13.5. La migración debe aplicarse al proyecto Supabase antes de
+usar la sincronización remota.
+
+## Ajuste de auditoría · Límites entre capas y recarga del grupo
+
+El 7 de diciembre de 2026 se corrigió la composición de navegación para que
+las pantallas de grupos y detalle reciban ViewModels ya construidos desde la
+raíz de la aplicación, sin importar casos de uso ni instanciar ViewModels.
+`GrupoViewModel` ahora conserva el grupo y los integrantes previos hasta que
+una recarga completa termine correctamente. Se añadieron pruebas de regresión
+para una recarga parcial fallida y una comprobación arquitectónica que inspecciona
+las pantallas para evitar dependencias directas de casos de uso o construcción
+de ViewModels.

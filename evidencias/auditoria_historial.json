@@ -1,20 +1,30 @@
 {
   "audit_date": "2026-12-08",
-  "base_commit": "990c3ffd956f6918202a0c0280dd158c9ae86ed1",
-  "scope": "Todos los commits alcanzables desde las referencias locales obtenidas de GitHub.",
-  "commit_count": 33,
+  "checked_at_utc": "2026-12-08T17:13:37.054941+00:00",
+  "base_commit": "528d05f9fa41fb99412e07c767111de0dd57700c",
+  "checkout_commit": "bf09c9fd17644d33003fb7681eb21aa07c97e60f",
+  "scope": "Todos los commits alcanzables desde las referencias locales y remotas disponibles tras git fetch origin; corte anterior al commit que publica este informe.",
+  "commit_count": 41,
   "references": [
-    "refs/remotes/origin/HEAD 990c3ffd956f6918202a0c0280dd158c9ae86ed1",
+    "refs/heads/codex/chore/agents-y-seguridad-base f10c778233f0a98c32b7e7c393028ec1064566dd",
+    "refs/heads/codex/docs/seguridad-y-auditoria bf09c9fd17644d33003fb7681eb21aa07c97e60f",
+    "refs/heads/codex/feat/algoritmo-huecos-y-tests 7daf916ab765d4fb123dbb1fe11d058a8da8a942",
+    "refs/heads/codex/feat/bloque-avanzado-e-investigacion cedfc250e72ac009736d64de39cf751435eedd96",
+    "refs/heads/codex/feat/esqueleto-y-ci 6553c49a832cac11985c43922c8c8393b7d8df39",
+    "refs/heads/codex/reconciliar-arquitectura 8a36d1afc2dfa98e2533fde1c4ba6b9b7d9062d0",
+    "refs/heads/main 5a6113acad20c66f6453968c422c635389f8b4ac",
+    "refs/remotes/origin/HEAD 528d05f9fa41fb99412e07c767111de0dd57700c",
     "refs/remotes/origin/codex/chore/agents-y-seguridad-base f10c778233f0a98c32b7e7c393028ec1064566dd",
+    "refs/remotes/origin/codex/docs/seguridad-y-auditoria a74e41e48fe4275aad682ce71a90d2f3ca4602e3",
     "refs/remotes/origin/codex/feat/algoritmo-huecos-y-tests 7daf916ab765d4fb123dbb1fe11d058a8da8a942",
-    "refs/remotes/origin/codex/feat/bloque-avanzado-e-investigacion 2e1410c9e01d103a60a0644e8444c3fece71b509",
+    "refs/remotes/origin/codex/feat/bloque-avanzado-e-investigacion cedfc250e72ac009736d64de39cf751435eedd96",
     "refs/remotes/origin/codex/feat/esqueleto-y-ci 6553c49a832cac11985c43922c8c8393b7d8df39",
     "refs/remotes/origin/docs/arquitectura-inicial 8a36d1afc2dfa98e2533fde1c4ba6b9b7d9062d0",
-    "refs/remotes/origin/docs/mcp-y-bitacora-ia eca678023d586fad041e006008b51b8203711c2d",
+    "refs/remotes/origin/docs/mcp-y-bitacora-ia d16cf87f25bc15fdb1fc37ec71f24b5215dc2847",
     "refs/remotes/origin/docs/propuesta-y-spec 00e29564e7357f6d202d63b98769d6c0ca2d6cce",
     "refs/remotes/origin/feat/flujo-completo-y-widget-tests 32604d08a49e06b21a482cad6ed78d0f1f928d75",
     "refs/remotes/origin/feat/supabase-y-horarios f2bfd68fe02a0ec26d0d1bf6be11dacab2409abb",
-    "refs/remotes/origin/main 990c3ffd956f6918202a0c0280dd158c9ae86ed1"
+    "refs/remotes/origin/main 528d05f9fa41fb99412e07c767111de0dd57700c"
   ],
   "scanner": {
     "name": "gitleaks",
@@ -111,7 +121,7 @@
   "reviewed_test_fixtures": 8,
   "source_checks": {
     "kind": "Comprobación estática del código y de exclusiones de Git, sin conexión a Supabase.",
-    "migration_sha256": "fd4acddfddf68a958af60aff4b2ee3f833e07bed19dc5febddf33464fd88b324",
+    "migration_sha256": "e3f5862d37dbfa0d7d73a78f979acdca5d3949dd324c859a14cd5a83b97b100e",
     "rls_tables": [
       "groups",
       "participants",
@@ -140,7 +150,9 @@
     "pinned_rpc_search_path_count": 12,
     "env_template_empty": true,
     "git_exclusions_checked": true,
-    "mcp_candidate_commit": "eca678023d586fad041e006008b51b8203711c2d",
-    "quality_hook_candidate_commit": "2e1410c9e01d103a60a0644e8444c3fece71b509"
+    "mcp_candidate_commit": "d16cf87f25bc15fdb1fc37ec71f24b5215dc2847",
+    "quality_hook_candidate_commit": "cedfc250e72ac009736d64de39cf751435eedd96",
+    "mcp_script_sha256": "70f57e1df4dcfd3b68421e5e4d1ce25943f01e00117215f7624b26b2679ecc68",
+    "quality_hook_sha256": "82a57ccd4f5036f4e18132d79151f1ced1272dc9040ddf346590c97f8f25c2a2"
   }
 }

@@ -1,6 +1,55 @@
 {
-  "checked_at_utc": "2026-12-08T16:21:44.389849+00:00",
-  "base_commit": "990c3ffd956f6918202a0c0280dd158c9ae86ed1",
+  "checked_at_utc": "2026-12-08T17:12:38.016984+00:00",
+  "base_commit": "528d05f9fa41fb99412e07c767111de0dd57700c",
+  "checkout_commit": "bf09c9fd17644d33003fb7681eb21aa07c97e60f",
+  "manifest": {
+    "path": "pubspec.yaml",
+    "sha256": "d41ecc3921b513b8f8227de76cc6c22ce3f4d11c2e95507aa29351e0aec02200",
+    "content": "name: campusfree\ndescription: \"Planificador de huecos y encuentros entre grupos del campus.\"\npublish_to: 'none'\nversion: 0.1.0+1\n\nenvironment:\n  sdk: ^3.13.5\n\ndependencies:\n  flutter:\n    sdk: flutter\n  shared_preferences: ^2.5.6\n  supabase_flutter: ^2.18.3\n  uuid: ^4.6.0\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n  flutter_lints: ^6.0.0\n\nflutter:\n  uses-material-design: true\n",
+    "declared_sections": {
+      "environment": {
+        "sdk": {
+          "constraint": "^3.13.5"
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter",
+          "resolved_version": "0.0.0",
+          "resolved_source": "sdk"
+        },
+        "shared_preferences": {
+          "constraint": "^2.5.6",
+          "resolved_version": "2.5.6",
+          "resolved_source": "hosted"
+        },
+        "supabase_flutter": {
+          "constraint": "^2.18.3",
+          "resolved_version": "2.18.3",
+          "resolved_source": "hosted"
+        },
+        "uuid": {
+          "constraint": "^4.6.0",
+          "resolved_version": "4.6.0",
+          "resolved_source": "hosted"
+        }
+      },
+      "dev_dependencies": {
+        "flutter_test": {
+          "sdk": "flutter",
+          "resolved_version": "0.0.0",
+          "resolved_source": "sdk"
+        },
+        "flutter_lints": {
+          "constraint": "^6.0.0",
+          "resolved_version": "6.0.0",
+          "resolved_source": "hosted"
+        }
+      }
+    },
+    "parser_scope": "Declaraciones escalares o SDK del manifiesto actual; otros formatos se rechazan.",
+    "resolution_check": "flutter pub get --enforce-lockfile y dart pub deps --json"
+  },
   "lockfile_sha256": "d91acf04bfcce59e3e2273d19e87149b39b35c3a3af4239e5bd8fa2337a9afad",
   "osv_endpoint": "https://api.osv.dev/v1/querybatch",
   "hosted_count": 79,
@@ -21,11 +70,12 @@
       "archive_sha256": "3105dc8492f6183fb076ccf1f351ac3d60564bff92e20bfc4af9cc1651f4e7e1",
       "advisories": [],
       "repository_status": {
-        "full_name": "flutter/packages",
-        "html_url": "https://github.com/flutter/packages",
+        "repository": "flutter/packages",
         "archived": false,
         "disabled": false,
-        "pushed_at": "2026-12-08T15:54:41Z"
+        "pushed_at": "2026-12-08T15:54:41Z",
+        "html_url": "https://github.com/flutter/packages",
+        "checked_at_utc": "2026-12-08T17:13:44.437796+00:00"
       }
     },
     {
@@ -329,11 +379,12 @@
       "archive_sha256": "9b129329f58692f6e6578329498a8fe9fbe98f090beb764ffbb8ee2eadd01dcd",
       "advisories": [],
       "repository_status": {
-        "full_name": "daegalus/dart-uuid",
-        "html_url": "https://github.com/daegalus/dart-uuid",
+        "repository": "daegalus/dart-uuid",
         "archived": false,
         "disabled": false,
-        "pushed_at": "2026-12-04T11:00:09Z"
+        "pushed_at": "2026-12-04T11:00:09Z",
+        "html_url": "https://github.com/daegalus/dart-uuid",
+        "checked_at_utc": "2026-12-08T17:13:45.026075+00:00"
       }
     },
     {
@@ -377,11 +428,12 @@
       "archive_sha256": "48bbde226e68bdb293020859a1bfa42d0f3bd2239992fba0ec4f9194cbb842e6",
       "advisories": [],
       "repository_status": {
-        "full_name": "supabase/supabase-flutter",
-        "html_url": "https://github.com/supabase/supabase-flutter",
+        "repository": "supabase/supabase-flutter",
         "archived": false,
         "disabled": false,
-        "pushed_at": "2026-12-08T15:57:19Z"
+        "pushed_at": "2026-12-08T15:57:19Z",
+        "html_url": "https://github.com/supabase/supabase-flutter",
+        "checked_at_utc": "2026-12-08T17:13:43.809096+00:00"
       }
     },
     {
@@ -425,11 +477,12 @@
       "archive_sha256": "1e85e0dccf5b4a016077fea7dfbb4a7cb39c759ac1596fcf60c06deadb7da91f",
       "advisories": [],
       "repository_status": {
-        "full_name": "flutter/packages",
-        "html_url": "https://github.com/flutter/packages",
+        "repository": "flutter/packages",
         "archived": false,
         "disabled": false,
-        "pushed_at": "2026-12-08T15:54:41Z"
+        "pushed_at": "2026-12-08T15:54:41Z",
+        "html_url": "https://github.com/flutter/packages",
+        "checked_at_utc": "2026-12-08T17:13:44.437796+00:00"
       }
     },
     {

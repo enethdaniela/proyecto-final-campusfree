@@ -189,3 +189,21 @@ El modelo de amenazas, las comprobaciones y los límites de la revisión
 se documentan en `docs/seguridad.md` y en los dos informes de `evidencias/`.
 La base auditada es main en `990c3ff` y los PR #7, #8 y #9 se registran
 como candidatos pendientes de integración.
+
+## Ajustes de revisión del paso 5.1
+
+El 8 de diciembre de 2026 se actualizó la base a `main` en `528d05f` y se
+reconcilió la bitácora con los registros de los pasos 3.2, 4.1 y 4.2. A petición
+de Persona A, el auditor incorpora el hash, contenido y restricciones de
+`pubspec.yaml`, además de su correspondencia con las versiones resueltas y
+la distinción entre referencia base y checkout auditado.
+
+Se repitieron las consultas de las 79 versiones alojadas a pub.dev y OSV,
+con cero paquetes con avisos aplicables. Gitleaks 8.30.1, verificado contra
+su checksum oficial, recorrió 41 commits alcanzables. Conserva ocho
+coincidencias de UUID ficticios de pruebas y cero rutas sensibles entre las
+examinadas. Se actualizaron los candidatos del PR #8 a `d16cf87` y del PR #9
+a `cedfc25`. SEC-01 conserva su invalidación pendiente de confirmación.
+
+El análisis estricto y las 62 pruebas de la base actualizada pasaron. La
+prueba contra Supabase real se conserva pendiente en esta revisión.

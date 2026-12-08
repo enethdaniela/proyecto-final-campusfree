@@ -3,12 +3,16 @@
 ## Alcance y resultado
 
 Auditoría realizada el 8 de diciembre de 2026 sobre `main` en
-`990c3ffd956f6918202a0c0280dd158c9ae86ed1` y el historial alcanzable de
-las ramas obtenidas de GitHub. Los PR #7, #8 y #9 seguían abiertos al
-registrar el alcance. Sus controles se identifican como candidatos.
+`528d05f9fa41fb99412e07c767111de0dd57700c`, que incorpora el PR #7,
+y el historial alcanzable de las referencias disponibles tras actualizar
+GitHub. El checkout de auditoría es
+`bf09c9fd17644d33003fb7681eb21aa07c97e60f`. Los controles del PR #8
+(`d16cf87`) y del PR #9 (`cedfc25`) siguen identificados como candidatos
+pendientes de integración. El corte precede al commit que publica los
+informes regenerados y queda registrado con sus referencias exactas.
 
 Se consultaron las 79 dependencias alojadas resueltas por `pubspec.lock`.
-OSV devolvió cero paquetes con avisos aplicables. Se examinaron 33 commits con
+OSV devolvió cero paquetes con avisos aplicables. Se examinaron 41 commits con
 Gitleaks 8.30.1 y una revisión de rutas sensibles. Sus ocho coincidencias
 corresponden a UUID ficticios de pruebas. La revisión manual conserva una
 incidencia de invitación expuesta previamente, cuya invalidación sigue sin
@@ -70,8 +74,8 @@ actuales bajo el bloqueo del grupo. El servidor deriva el creador desde la
 sesión. Confirmar exige a otro integrante y conserva al primer confirmador.
 
 Los formularios de grupos rechazan campos vacíos mediante sus casos de uso.
-Los horarios usan selección de día y hora. El formulario de encuentros del
-PR #7 valida el formato HH:mm antes de pasar por el dominio y la RPC. La
+Los horarios usan selección de día y hora. El formulario de encuentros
+incorporado con el PR #7 valida HH:mm antes de pasar por el dominio y la RPC. La
 validación remota es necesaria para las peticiones de clientes modificados.
 
 ## Mínimo privilegio de base de datos y MCP
@@ -130,13 +134,19 @@ La plantilla contiene valores vacíos y Git excluye los archivos locales.
 
 ## Dependencias y mantenimiento
 
-| Dependencia directa | Versión resuelta | Licencia comprobada | Estado observado |
-| --- | --- | --- | --- |
-| Flutter / flutter_test | SDK 3.47.7 con Dart 3.13.5 | BSD-3-Clause | Tag del SDK fijado en CI |
-| flutter_lints | 6.0.0 | BSD-3-Clause | Publicada, vigente; repositorio activo |
-| shared_preferences | 2.5.6 | BSD-3-Clause | Publicada, vigente; repositorio activo |
-| supabase_flutter | 2.18.3 | MIT | Publicada, vigente; repositorio activo; última 2.18.4 |
-| uuid | 4.6.0 | MIT | Publicada, vigente; repositorio activo |
+| Dependencia directa | Restricción declarada | Versión resuelta | Licencia comprobada | Estado observado |
+| --- | --- | --- | --- | --- |
+| Flutter / flutter_test | `sdk: flutter`; Dart `^3.13.5` | SDK 3.47.7 con Dart 3.13.5 | BSD-3-Clause | Tag del SDK fijado en CI |
+| flutter_lints | `^6.0.0` | 6.0.0 | BSD-3-Clause | Publicada, vigente; repositorio activo |
+| shared_preferences | `^2.5.6` | 2.5.6 | BSD-3-Clause | Publicada, vigente; repositorio activo |
+| supabase_flutter | `^2.18.3` | 2.18.3 | MIT | Publicada, vigente; repositorio activo; última 2.18.4 |
+| uuid | `^4.6.0` | 4.6.0 | MIT | Publicada, vigente; repositorio activo |
+
+El informe registra `pubspec.yaml`, su SHA-256, su contenido y las
+restricciones de `environment`, `dependencies` y `dev_dependencies`. Cada
+dependencia declarada se enlaza con su versión y fuente resueltas. Se restauró
+el lockfile mediante `flutter pub get --enforce-lockfile`. El script rechaza
+declaraciones con formato no soportado dentro de esos apartados.
 
 Se verificó la existencia de las 79 versiones alojadas, incluyendo
 dependencias transitivas y de desarrollo. Pub.dev marcó cero paquetes
@@ -155,7 +165,7 @@ Con el lockfile del commit auditado, ejecuta los siguientes comandos.
 
 ```sh
 flutter pub get --enforce-lockfile
-python tools/audit_dependencies.py
+python tools/audit_dependencies.py --base-ref origin/main
 flutter analyze --fatal-infos --fatal-warnings
 flutter test
 ```
@@ -163,7 +173,10 @@ flutter test
 El script consulta pub.dev y OSV con nombres y versiones públicos y escribe
 `evidencias/auditoria_dependencias.json`. El estado de mantenimiento de los
 repositorios oficiales también se contrastó mediante la API pública de GitHub
-y se conserva en el informe de esta ejecución.
+y se conserva en el informe de esta ejecución. La referencia base y el
+commit del checkout se registran por separado. La información del SDK y
+el mantenimiento de repositorios se complementaron con la instalación
+local y la API de GitHub, respectivamente.
 
 Para repetir el escaneo del historial, instala la versión oficial
 Gitleaks 8.30.1, verifica el checksum del artefacto para tu plataforma y ejecuta
@@ -174,6 +187,10 @@ git fetch origin
 gitleaks git --log-opts="--all" --redact=100 --no-banner --no-color .
 ```
 
+El análisis estricto y las 62 pruebas del checkout actualizado pasaron
+localmente. Las cuatro propiedades del PR #9 se validaron por separado en
+su rama consolidada, cuya suite completa suma 66 pruebas.
+
 El código de salida 1 indica coincidencias que requieren clasificación.
 La evidencia pública de esta auditoría excluye valores y fragmentos detectados.
 
@@ -182,9 +199,10 @@ La evidencia pública de esta auditoría excluye valores y fragmentos detectados
 - Confirmar la invalidación de SEC-01 en Supabase.
 - Verificar en la instalación real los permisos de tablas y RPC y el rechazo
   de acceso cruzado entre integrantes y grupos.
-- Revisar los cambios finales de los PR #7, #8 y #9 cuando se integren y
-  actualizar el alcance del informe.
-- Resolver la evidencia MCP y el conflicto de bitácora señalados en el PR #8.
+- Revisar los cambios finales de los PR #8 y #9 al integrarlos, y actualizar
+  el alcance si difieren de los commits candidatos registrados.
+- Completar la evidencia de ejecución MCP solicitada en el PR #8; su conflicto
+  previo de bitácora ya se resolvió en `d16cf87`.
 - Mantener la prueba contra Supabase real pendiente según la indicación del usuario.
 
 ## Fuentes

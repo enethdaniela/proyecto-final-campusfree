@@ -24,13 +24,17 @@ bloques ocupados, estados de confirmación y propuestas de encuentros. No se
 registrarán nombres legales, correos, teléfonos ni otras identidades reales.
 El repositorio no deberá contener datos personales reales ni claves privadas.
 Para autorizar las modificaciones propias de un integrante, cada membresía
-registrará un token de sesión local generado como UUID al crear o unirse al
-grupo y guardado en el dispositivo. Este token identifica al integrante en las
-ediciones de sus bloques horarios. No sustituye un sistema de identidad real,
-ni requiere contraseñas, correos o nombres legales.
+registrará, mediante RPC al crear o unirse al grupo, el hash de un UUID de
+sesión generado localmente por el dispositivo. El UUID quedará asociado al
+`participant_id` y al `alias` de esa membresía dentro del grupo. Este token
+identifica al integrante en todas las escrituras. No sustituye un sistema de
+identidad real, ni requiere contraseñas, correos o nombres legales.
 El UUID se guardará únicamente en el almacenamiento local del dispositivo,
-nunca en código fuente, archivos `.env` ni logs. Solo se enviará a Supabase
-al invocar la operación RPC que edita un bloque propio.
+nunca en código fuente, archivos `.env`, logs ni tablas; el servidor
+almacenará únicamente su hash asociado a la membresía. El dispositivo enviará
+el UUID en el cuerpo de toda operación RPC de escritura: alta de membresía,
+agregar, editar o eliminar bloque propio, crear propuesta y confirmar
+propuesta. El UUID nunca se expondrá en lecturas ni respuestas.
 
 La URL del proyecto y las credenciales públicas de Supabase, si se requieren,
 deberán proporcionarse mediante configuración local o variables de entorno
@@ -56,25 +60,30 @@ acceso a datos, inspirada en MVVM:
    propuestas, aplicar la semántica de intervalos semiabiertos `[inicio, fin)`,
    dividir cruces de medianoche, fusionar ocupaciones solapadas o contiguas
    e intersecar los tiempos libres. Esta capa no depende de widgets ni del
-   SDK de Supabase. Cuando se agrega, confirma o edita un bloque ocupado, el
-   caso de uso compara el alias y el token de sesión local suministrados por
-   la operación con la membresía guardada. Si no coinciden o el alias no
-   pertenece al grupo, rechaza la operación antes de invocar al repositorio.
+   SDK de Supabase. Cuando se agrega, edita o elimina un bloque ocupado,
+   crea una propuesta o confirma una propuesta, el caso de uso prepara el
+   alias y el UUID de sesión local suministrados por la operación y delega su
+   acreditación al repositorio y a la RPC. Puede rechazar errores locales
+   obvios, pero no sustituye la validación remota.
    El dominio conserva las invariantes puras (por ejemplo, duración positiva);
-   la autorización de titularidad ocurre en el caso de uso antes de
-   persistir. El repositorio puede repetir la comprobación mínima como
-   defensa en profundidad al construir la consulta, pero nunca debe aceptar
-   ni guardar cambios por un integrante ajeno.
+   la autorización remota de titularidad ocurre en PostgreSQL mediante RPC.
+   El repositorio puede repetir comprobaciones mínimas como defensa en
+   profundidad al construir la consulta, pero nunca debe aceptar ni guardar
+   cambios por un integrante ajeno.
    La validación de la UI y del dominio no protege por sí sola las escrituras
    remotas: una modificación podría omitir esas capas o alterarse en tránsito.
-   Por ello, la protección remota concreta será una función RPC en PostgreSQL
-   (Supabase). La función recibirá el identificador del bloque, el grupo y el
-   UUID local, pero comprobará el bloque contra el participante autorizado y
-   comparará el UUID con el registro/hash guardado del participante. El
-   servidor solo aplicará la actualización si ambas coincidencias confirman la
-   titularidad. No se expondrá el UUID en lecturas, respuestas ni logs. Esta
-   RPC reforzará la titularidad incluso si la petición no pasa por los casos de
-   uso de la aplicación.
+   Por ello, todas las operaciones remotas de escritura pasarán por funciones
+   RPC de PostgreSQL en Supabase. La RPC de membresía recibirá el `alias`, el
+   grupo y el UUID local y registrará el hash asociado al `participant_id`.
+   Para agregar, editar o eliminar un bloque, la RPC validará el hash del UUID
+   y comprobará que el bloque pertenezca al mismo `participant_id` dentro del
+   grupo. Para crear una propuesta, validará el hash y asignará
+   automáticamente el `alias` del titular como `alias_creador`. Para confirmar
+   una propuesta, validará el UUID del solicitante, resolverá su
+   `participant_id` y `alias` en el grupo, verificará que sean distintos del
+   `participant_id` y `alias_creador` de la propuesta y registrará el alias
+   solicitante en `confirmado_por` al cambiar el estado a `confirmada`. El
+   servidor nunca almacenará ni devolverá el UUID en texto plano.
 4. **Repositorios:** exponen operaciones orientadas al dominio, por ejemplo
    crear o buscar un grupo, confirmar un horario y guardar una propuesta.
    Ocultan las consultas y sus modelos de persistencia al resto de la
@@ -112,15 +121,16 @@ los horarios confirmados; no reemplazan los registros originales.
 flowchart TD
     UI["Pantallas y widgets"]
     VM["Viewmodels / estado observable"]
-    UC["Casos de uso y dominio\n- reglas, huecos y propuestas\n- titularidad por alias + UUID local"]
+    UC["Casos de uso y dominio\n- reglas, huecos y propuestas\n- prepara UUID local"]
     REP["Repositorios"]
-    SB["Supabase\nRPC PostgreSQL\nvalidación remota y suscripciones"]
+    SB["Supabase\nRPC PostgreSQL\n- hash por participante\n- escrituras validadas\n- suscripciones"]
 
     UI -->|"acción del usuario"| VM
     VM -->|"ejecuta caso de uso"| UC
-    UC -->|"token válido: pide persistencia"| REP
-    UC -. "token o regla inválida: rechaza" .-> VM
-    REP -->|"operación asíncrona"| SB
+    UC -->|"escritura: UUID + datos"| REP
+    UC -. "regla local inválida: rechaza" .-> VM
+    REP -->|"RPC: membresía, bloque o propuesta"| SB
+    SB -. "RPC rechazada: hash o titularidad inválida" .-> REP
     SB -->|"resultado o cambio remoto"| REP
     REP -->|"resultado interno"| UC
     UC -->|"resultado validado"| VM
@@ -141,7 +151,7 @@ El MVP puede organizarse alrededor de estas entidades conceptuales:
 | Entidad | Responsabilidad |
 | --- | --- |
 | Grupo | Nombre visible y código de invitación compartido |
-| Integrante | Alias único dentro de un grupo, relación con sus horarios y UUID de token de sesión local |
+| Integrante | `participant_id`; alias único dentro del grupo; relación con sus horarios y hash del UUID de sesión local |
 | Horario | Estado de confirmación y asociación con un integrante |
 | Bloque ocupado | Día de inicio, hora de inicio y hora de fin persistidos |
 | Propuesta | Identificador; grupo; día; rango horario `[inicio, fin)`; `alias_creador`; `lugar`; `estado` y, al confirmar, `confirmado_por` |
@@ -160,8 +170,11 @@ debe registrar el alias que confirmó; ese alias debe existir en el grupo y
 debe ser distinto de `alias_creador`.
 
 El diseño físico aplicará restricciones únicas para garantizar un alias por
-grupo y evitar propuestas fuera de un hueco común. En Supabase, las tablas
-base incluyen controles de acceso cerrados: `time_blocks` y `participants`
+grupo y evitar propuestas fuera de un hueco común. Al crear o unirse a un
+grupo, la RPC guardará el hash del UUID local asociado al `participant_id` y
+al al alias dentro del grupo y nunca persistirá el UUID en texto plano. En
+Supabase, las tablas base incluyen controles de acceso cerrados:
+`time_blocks` y `participants`
 tienen RLS habilitado y no contienen políticas de escritura directa para el
 rol público/cliente. Las operaciones `INSERT`, `UPDATE` y `DELETE` sobre esas
 tablas quedan denegadas al cliente; el único camino autorizado será invocar
@@ -171,32 +184,40 @@ las funciones RPC PostgreSQL correspondientes.
 
 - Crear o buscar un grupo usa su código de invitación y retorna el nombre y
   los integrantes visibles.
-- Al crear o unirse a un grupo se genera un UUID como token de sesión local y
-  se guarda asociado al alias dentro de ese grupo. Para agregar, editar o confirmar
-  bloques horarios, el caso de uso recibe el alias titular y ese token,
-  valida que correspondan a la membresía y solo entonces solicita la operación
-  al repositorio. Esta validación ocurre antes de escribir o sincronizar con
-  Supabase, pero no sustituye la protección remota: una función RPC de
-  PostgreSQL comprobará que el bloque pertenezca al participante autorizado y
-  comparará el UUID recibido contra el registro/hash almacenado por la
-  membresía. El UUID no se incluirá en lecturas ni respuestas.
-- La carga de bloques usa operaciones remotas de agregar y editar. Confirmar
-  el horario es una operación separada que cambia su estado solo después de
-  una respuesta exitosa y solo si se autorizó al titular del alias.
+- Al crear o unirse a un grupo, el dispositivo genera un UUID de sesión local.
+  La RPC de membresía recibe ese UUID junto con el grupo y el alias, registra
+  su hash asociado al `participant_id` y al alias dentro del grupo y nunca
+  almacena ni devuelve el UUID en texto plano.
+- En todas las escrituras remotas el dispositivo envía su UUID a la RPC:
+  agregar bloque, editar bloque propio, eliminar bloque propio, crear
+  propuesta de encuentro y confirmar propuesta.
+- Para agregar, editar o eliminar un bloque horario, la RPC valida el hash del
+  UUID recibido y comprueba que el bloque pertenezca al mismo `participant_id`
+  dentro del grupo antes de ejecutar el cambio.
+- Para crear una propuesta, la RPC valida el hash y asigna automáticamente el
+  alias del participante titular a `alias_creador`; no confía en un alias
+  enviado por la operación para este campo.
+- Para confirmar una propuesta, la RPC valida el UUID del solicitante, resuelve
+  su `participant_id` y `alias` en el grupo y rechaza al creador de la
+  propuesta. Si el solicitante es distinto, registra su alias en
+  `confirmado_por` y pasa el estado a `confirmada`.
 - Los dispositivos necesitarían observadores o solicitudes posteriores para
   reflejar cambios de horarios y propuestas. Como opción propuesta, Supabase podría utilizar
   suscripciones en tiempo real para notificar cambios, manteniendo las
-  funciones RPC como único mecanismo para crear o editar registros.
+  funciones RPC como único mecanismo para crear, modificar o eliminar
+  registros.
 - La solicitud de huecos recibe horarios confirmados e incompletos. El cálculo
   solo procede si todos están confirmados y procesa los bloques como segmentos
   semanales por día.
 - Guardar una propuesta reutiliza los huecos recién calculados y rechaza
   valores fuera de ellos, de duración no positiva o que crucen medianoche.
-- Antes de guardar una propuesta se normaliza `lugar`, se valida `alias_creador`,
-  el rango dentro de un hueco común y el límite de 60 caracteres. La propuesta
-  se persiste como `pendiente` con `confirmado_por` vacío. La confirmación
-  posterior valida que el alias confirmador pertenezca al grupo y sea distinto
-  del creador antes de cambiar el estado a `confirmada`.
+- Antes de guardar una propuesta se normaliza `lugar`, se valida el rango dentro
+  de un hueco común y el límite de 60 caracteres. La RPC valida el UUID,
+  identifica al titular y persiste el alias automáticamente como
+  `alias_creador`. La propuesta comienza como `pendiente` con `confirmado_por`
+  vacío. La confirmación posterior valida el UUID del solicitante, resuelve su
+  `participant_id` y `alias`, rechaza al creador y registra el alias
+  confirmador antes de cambiar el estado a `confirmada`.
 
 ## Decisiones
 
@@ -207,7 +228,7 @@ las funciones RPC PostgreSQL correspondientes.
 | Patrón de presentación | Propuesta | MVVM separa UI, estado y coordinación asincrónica |
 | Lógica de huecos | Propuesta | Casos de uso independientes permiten probar las reglas semanales y los casos límite |
 | Acceso a datos | Propuesta | Repositorios aislarán el SDK de Supabase y los modelos internos |
-| Identificación ligera | Decisión concreta | UUID local asociado al alias; la RPC en PostgreSQL valida el bloque y el hash del participante |
+| Identificación ligera | Decisión concreta | UUID local generado por el dispositivo; la RPC guarda su hash asociado a `participant_id` y alias; todas las escrituras RPC acreditan al UUID |
 
 Las decisiones de persistencia, sincronización y acceso remoto quedan cerradas
 para el MVP: Supabase/RPC en PostgreSQL para escrituras controladas y
@@ -250,24 +271,27 @@ remotas mediante RPC PostgreSQL y RLS sin políticas de escritura directa.
 - Habilitar RLS en las tablas base, especialmente `time_blocks` y
   `participants`, sin crear ninguna política de escritura directa
   `INSERT`/`UPDATE`/`DELETE` para el rol público/cliente. Revocar privilegios
-  directos de escritura y obligar a toda creación o edición a pasar por
-  funciones RPC PostgreSQL que validen el grupo, la titularidad del bloque y
-  el hash del token del participante antes de escribir.
-- Validar en el caso de uso la titularidad de cada edición de bloques mediante
-  el alias y el UUID de token local correspondiente, antes de enviar
-  cambios al repositorio y a Supabase. Tratar este token solo como
-  protección ligera del MVP, no como reemplazo de una autenticación robusta.
-- Aplicar funciones RPC en Supabase/Postgres para validar en el servidor cada
-  edición remota de un bloque: el bloque debe pertenecer al integrante
-  autorizado y el UUID recibido debe coincidir con el registro/hash asociado
-  a ese participante dentro del grupo. El token se guarda solo en el
-  almacenamiento local del dispositivo, se envía únicamente al editar el
-  bloque propio y nunca se expone en código, `.env`, logs, lecturas ni
-  respuestas. No confiar únicamente en validaciones del cliente ni exponer
-  secretos de administrador en el repositorio o la configuración versionada.
-- Validar las propuestas RF-04 en el dominio/caso de uso antes de persistir:
-  hueco común, duración positiva, rango `[inicio, fin)`, lugar normalizado y
-  confirmación realizada por un alias distinto del creador.
+  directos de escritura y obligar a toda creación, modificación o eliminación
+  a pasar por funciones RPC PostgreSQL.
+- Al registrar una membresía al crear o unirse a un grupo, almacenar solo el
+  hash del UUID de sesión local asociado al `participant_id` y al `alias`
+  dentro del grupo. Mantener el UUID solo en el almacenamiento local del
+  dispositivo y nunca exponerlo en tablas, lecturas, respuestas, código,
+  `.env` o logs.
+- Enviar el UUID en todas las operaciones RPC de escritura: agregar bloque,
+  editar o eliminar bloque propio, crear propuesta de encuentro y confirmar
+  propuesta. Tratar este mecanismo solo como protección ligera del MVP, no
+  como reemplazo de una autenticación robusta.
+- Aplicar las siguientes reglas remotas en las RPC de Supabase/Postgres:
+  agregar, editar o eliminar un bloque valida el hash del UUID y que el bloque
+  pertenezca al `participant_id` dentro del grupo; crear una propuesta valida
+  el hash y establece automáticamente `alias_creador` desde el participante
+  titular; confirmar una propuesta valida el UUID del solicitante, resuelve su
+  `participant_id` y `alias`, rechaza al titular creador y registra el alias
+  del solicitante en `confirmado_por` al pasar a `confirmada`.
+- Validar las propuestas RF-04 también en el dominio/caso de uso antes de
+  persistir: hueco común, duración positiva, rango `[inicio, fin)`, lugar
+  normalizado y confirmación realizada por un integrante distinto del creador.
 - Mostrar siempre errores de entrada y persistencia de forma comprensible.
 - No presentar operaciones remotas como completadas sin confirmación del
   servidor.

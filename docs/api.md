@@ -83,12 +83,48 @@ de estado y confirmador es atómica. Si ya se confirmó, se conserva al primer
 confirmador y se devuelve el estado vigente. Un reintento obtiene así el mismo
 resultado y dos confirmaciones simultáneas conservan la primera.
 
+La migración `supabase/migrations/20261207220000_campusfree_schema.sql` crea
+las cuatro tablas protegidas y las doce funciones descritas en este contrato.
+Las lecturas también validan la sesión del integrante; ninguna función incluye
+el UUID ni su hash en sus respuestas. El acceso a las tablas se realiza
+exclusivamente desde las RPC `SECURITY DEFINER`.
+Las funciones son `crear_grupo_con_creador`, `unirse_grupo`, `agregar_bloque`,
+`editar_bloque`, `eliminar_bloque`, `confirmar_horario`, `crear_propuesta`,
+`confirmar_propuesta`, `obtener_grupo`, `listar_integrantes`,
+`obtener_horarios` y `listar_propuestas`.
+
 ## Dependencias verificadas
 
-El esqueleto usa Flutter 3.47.7 y las bibliotecas de su SDK. `flutter_lints`
-6.0.0 aporta las reglas recomendadas, con comprobación estricta de tipos,
+La aplicación usa Flutter 3.47.7 y Dart 3.13.5. `supabase_flutter` permite
+invocar las RPC en Flutter Web y otras plataformas; `shared_preferences`
+aporta `SharedPreferencesAsync` para recuperar las sesiones en cada lectura;
+`uuid` genera tokens v4 criptográficamente aleatorios en el dispositivo. Las
+versiones publicadas consultadas son `supabase_flutter` 2.18.3,
+`shared_preferences` 2.5.6 y `uuid` 4.6.0; sus restricciones de SDK admiten
+Dart 3.13.5 y Flutter Web. Los dos primeros paquetes se publican bajo licencia
+MIT/BSD-3-Clause respectivamente y `uuid` bajo MIT. `flutter_lints` 6.0.0
+aporta las reglas recomendadas, con comprobación estricta de tipos,
 inferencias y futuros. Las versiones resueltas quedan en `pubspec.lock`.
 
 - [Versión de Flutter utilizada](https://github.com/flutter/flutter/releases/tag/3.47.7)
+- [supabase_flutter, licencia MIT y documentación](https://pub.dev/packages/supabase_flutter)
+- [shared_preferences, licencia BSD-3-Clause y documentación](https://pub.dev/packages/shared_preferences)
+- [uuid, licencia MIT y documentación](https://pub.dev/packages/uuid)
 - [flutter_lints y licencia BSD-3-Clause](https://pub.dev/packages/flutter_lints)
 - [Configuración del análisis estático de Dart](https://dart.dev/tools/analysis)
+
+## Configuración de Supabase
+
+La aplicación obtiene `SUPABASE_URL` y `SUPABASE_ANON_KEY` de constantes de
+compilación. Para desarrollo local, pasa ambas variables sin guardar
+credenciales en el repositorio:
+
+```shell
+flutter run -d chrome --dart-define-from-file=.env
+flutter build web --dart-define-from-file=.env
+```
+
+`.env.example` contiene únicamente valores vacíos y el archivo `.env` local
+está excluido de Git. Sin configuración, las pantallas siguen mostrando los
+grupos guardados localmente y las operaciones remotas explican que falta
+configurar Supabase.

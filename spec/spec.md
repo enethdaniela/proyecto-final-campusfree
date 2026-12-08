@@ -69,14 +69,27 @@ la arquitectura ni el mecanismo técnico de autenticación.
 
 - Una persona puede proponer un día, hora de inicio y hora de fin dentro de
   un único hueco común de ese día.
+- Al crearla, puede ingresar `lugar` como texto de hasta 60 caracteres. Se
+  recortan los espacios al inicio y al final antes de validar y guardar; si
+  el texto recortado supera 60 caracteres, se rechaza la propuesta. Si se
+  omite o queda vacío tras recortarlo (incluido un valor con solo espacios),
+  se guarda como `Por definir`. La propuesta se crea con estado `pendiente`.
 - La hora de inicio debe ser anterior a la de fin; así la duración es
   positiva y no cruza medianoche. La propuesta debe caber por completo en el
   hueco común.
+- Cualquier integrante del grupo distinto al autor puede confirmar una
+  propuesta `pendiente`. Al hacerlo, su estado cambia a `confirmada` y se
+  registra el alias de quien confirmó.
 - La propuesta muestra el alias de quien la creó y se sincroniza con el
-  grupo.
+  grupo. Tras la confirmación y al sincronizar con la nube, el dispositivo
+  del creador y los de los demás integrantes muestran el estado
+  `confirmada`, el lugar y el alias de quien confirmó.
 - **Aceptación:** una propuesta válida queda guardada y visible en los demás
-  dispositivos. Una propuesta fuera del hueco o con duración inválida se
-  rechaza sin guardarse.
+  dispositivos con estado `pendiente` y el lugar ingresado o `Por definir`.
+  Una propuesta fuera del hueco o con duración inválida se rechaza sin
+  guardarse. La confirmación por un integrante distinto al autor se guarda
+  en la nube y, al sincronizar, todos los dispositivos del grupo muestran el
+  estado `confirmada`, el lugar y el alias que confirmó.
 
 ### RNF-01 — Costo, persistencia y sincronización
 
@@ -188,13 +201,61 @@ compartido
 **Cuando** una persona solicita el cálculo  
 **Entonces** se informa que no hay huecos comunes y no se ofrece un encuentro
 
-### Proponer un encuentro
+### Proponer un encuentro con lugar indicado
 
 **Dado** que existe un hueco libre común y la persona elige un bloque de
-duración positiva que cabe por completo en él  
-**Cuando** guarda la propuesta  
-**Entonces** queda visible para el grupo con el alias de quien la propuso y
-se sincroniza con los demás dispositivos
+duración positiva que cabe por completo en él y un `lugar` válido de hasta
+60 caracteres
+
+**Cuando** guarda la propuesta
+
+**Entonces** queda visible para el grupo con el alias de quien la propuso,
+estado `pendiente` y el lugar indicado, y se sincroniza con los demás
+dispositivos
+
+### Proponer un encuentro sin lugar indicado
+
+**Dado** que existe un hueco libre común y la persona elige un bloque de
+duración positiva que cabe por completo en él
+
+**Cuando** guarda la propuesta omitiendo `lugar` o dejándolo vacío
+
+**Entonces** queda visible para el grupo con estado `pendiente` y lugar
+`Por definir`, y se sincroniza con los demás dispositivos
+
+### Rechazar un lugar de más de 60 caracteres
+
+**Dado** que existe un hueco libre común y la persona elige un bloque de
+duración positiva que cabe por completo en él
+
+**Cuando** intenta guardar la propuesta con un `lugar` que supera 60
+caracteres después de recortar los espacios de los extremos
+
+**Entonces** se rechaza la propuesta, se informa que el `lugar` no puede
+superar 60 caracteres y no se guarda
+
+### Recortar espacios del lugar
+
+**Dado** que existe un hueco libre común y la persona elige bloques de
+duración positiva que caben por completo en él
+
+**Cuando** guarda una propuesta con `lugar` igual a `  Biblioteca  ` y otra
+con `lugar` compuesto solo por espacios
+
+**Entonces** la primera propuesta se guarda con `lugar` igual a `Biblioteca`
+y la segunda con `lugar` igual a `Por definir`
+
+### Confirmar una propuesta de encuentro
+
+**Dado** que hay una propuesta `pendiente` y un integrante distinto a quien
+la creó
+
+**Cuando** ese integrante confirma la propuesta
+
+**Entonces** su estado cambia a `confirmada` y se registra su alias; al
+sincronizar con la nube, el dispositivo del creador y los de los demás
+integrantes muestran el estado `confirmada`, el lugar y el alias de quien
+confirmó
 
 ### Rechazar una propuesta fuera del hueco común
 

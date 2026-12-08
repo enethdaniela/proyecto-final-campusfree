@@ -54,8 +54,9 @@ la arquitectura ni el mecanismo técnico de autenticación.
   confirmado sin bloques significa disponibilidad toda la semana; uno no
   confirmado es incompleto.
 - Si un integrante elimina su último bloque, permanece en el grupo sin
-  bloques registrados y su disponibilidad pasa a estar libre durante toda la
-  ventana evaluada; se recalculan los huecos compartidos.
+  bloques registrados, mantiene la confirmación de su horario y su
+  disponibilidad pasa a estar libre durante toda la ventana evaluada; se
+  recalculan los huecos compartidos con esa nueva disponibilidad.
 - **Aceptación:** los cambios válidos se guardan en la nube y se reflejan en
   otro dispositivo. Eliminar bloques no elimina al integrante; si elimina el
   último, el cálculo lo considera libre en toda la ventana evaluada. Los
@@ -176,9 +177,10 @@ confirmaron sus horarios
 
 **Cuando** ese integrante elimina su bloque
 
-**Entonces** permanece en el grupo sin bloques registrados, su disponibilidad
+**Entonces** permanece en el grupo sin bloques registrados y con su horario
+confirmado, sin que se revoque ni anule esa confirmación; su disponibilidad
 se considera libre durante toda la ventana evaluada y CampusFree recalcula
-los huecos libres comunes con esa disponibilidad
+los huecos libres comunes con esa nueva disponibilidad
 
 ### Rechazar bloque de duración cero
 

@@ -26,7 +26,8 @@ recorrido de las personas usuarias será:
    horario confirmado sin bloques significa disponibilidad toda la semana;
    uno no confirmado está incompleto. Si una persona elimina su último bloque,
    permanece en el grupo sin bloques registrados y queda libre durante toda
-   la ventana evaluada; se recalculan los huecos compartidos.
+   la ventana evaluada. La eliminación no revoca ni anula la confirmación de
+   su horario; se recalculan los huecos compartidos con su nueva disponibilidad.
 4. **Encontrar un hueco:** tras confirmar todos, CampusFree calcula cuándo
    todas las personas están libres. Solo muestra huecos de al menos 30
    minutos; los menores se descartan. Si no hay intervalos que cumplan el
